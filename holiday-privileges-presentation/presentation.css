@@ -1,0 +1,495 @@
+/* Презентация «Королевский подарок» — Caviar, декабрь 2026
+   Холст слайда: 1080 x 1440 px (3:4). Палитра и шрифт взяты из holiday-privileges-2026. */
+
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('../most-wanted-landing/assets/NunitoSans.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  --navy: #101925;
+  --navy-soft: #17222f;
+  --paper: #faf8f4;
+  --sand: #f1eee8;
+  --gold: #d6bd8a;
+  --gold-deep: #92753e;
+  --line: #dad4c8;
+  --ink: #152033;
+  --muted: #555d67;
+  --on-navy: #f7f4ee;
+  --on-navy-muted: #b9c0c8;
+  --slide-w: 1080px;
+  --slide-h: 1440px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: #0b1119;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+/* ---------- Каркас экрана ---------- */
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.deck {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  transform: scale(var(--scale, 1));
+  transform-origin: center center;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  padding: 84px 92px;
+  display: none;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.slide.is-active { display: flex; }
+
+.slide--navy {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.slide--sand { background: var(--sand); }
+
+/* Тонкое золотое поле по краю тёмных слайдов */
+.slide--navy::after {
+  content: '';
+  position: absolute;
+  inset: 34px;
+  border: 1px solid rgba(214, 189, 138, .34);
+  pointer-events: none;
+}
+
+/* ---------- Колонка слайда ---------- */
+
+.slide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.slide--navy .slide-head { border-color: rgba(214, 189, 138, .3); }
+
+.slide-head img { width: 132px; height: 30px; object-fit: contain; display: block; }
+
+.slide-head .brand-note {
+  font-size: 19px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slide--navy .slide-head .brand-note { color: var(--on-navy-muted); }
+
+.slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; min-height: 0; }
+
+.slide-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.slide--navy .slide-foot { border-color: rgba(214, 189, 138, .3); color: var(--on-navy-muted); }
+
+.slide-foot .num { font-weight: 800; letter-spacing: .1em; color: var(--gold-deep); }
+.slide--navy .slide-foot .num { color: var(--gold); }
+
+/* ---------- Типографика ---------- */
+
+.kicker {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.slide--navy .kicker { color: var(--gold); }
+
+.title {
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  margin-top: 18px;
+}
+
+.title--xl { font-size: 104px; }
+
+.title em { font-style: normal; color: var(--gold-deep); }
+.slide--navy .title em { color: var(--gold); }
+
+.lede {
+  font-size: 31px;
+  line-height: 1.42;
+  color: var(--muted);
+  margin-top: 26px;
+  max-width: 760px;
+}
+
+.slide--navy .lede { color: var(--on-navy-muted); }
+
+.body-text { font-size: 26px; line-height: 1.5; color: var(--muted); }
+.slide--navy .body-text { color: var(--on-navy-muted); }
+
+.note { font-size: 20px; line-height: 1.45; color: var(--muted); }
+.slide--navy .note { color: #93a0ad; }
+
+/* ---------- Обложка ---------- */
+
+.cover .slide-body { gap: 34px; }
+
+.cover-art {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 189, 138, .4);
+}
+
+.cover-art img { width: 100%; height: 470px; object-fit: cover; display: block; }
+
+.period {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  align-self: flex-start;
+  padding: 16px 26px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+/* ---------- Медиа ---------- */
+
+.media {
+  border: 1px solid var(--line);
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.media img { width: 100%; display: block; object-fit: cover; }
+
+.slide--navy .media { border-color: rgba(214, 189, 138, .34); background: var(--navy-soft); }
+
+.media-cap {
+  padding: 14px 20px;
+  font-size: 19px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.slide--navy .media-cap { color: var(--on-navy-muted); background: var(--navy-soft); border-color: rgba(214, 189, 138, .2); }
+
+.split { display: grid; grid-template-columns: 1.02fr .98fr; gap: 44px; align-items: center; }
+.split--text-first { grid-template-columns: .98fr 1.02fr; }
+
+/* ---------- Перечисления ---------- */
+
+.ticks { display: grid; gap: 18px; margin-top: 30px; }
+
+.ticks li {
+  position: relative;
+  padding-left: 44px;
+  font-size: 27px;
+  line-height: 1.4;
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .52em;
+  width: 22px;
+  height: 2px;
+  background: var(--gold-deep);
+}
+
+.slide--navy .ticks li::before { background: var(--gold); }
+
+/* ---------- Карточки подарков ---------- */
+
+.gift-index {
+  font-size: 132px;
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -.04em;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--gold-deep);
+}
+
+.slide--navy .gift-index { color: rgba(214, 189, 138, .18); -webkit-text-stroke: 2px var(--gold); }
+
+.price {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 58px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.slide--navy .price { color: var(--on-navy); }
+
+/* ---------- Таблица сравнения ---------- */
+
+.compare { width: 100%; border-collapse: collapse; margin-top: 8px; }
+
+.compare th, .compare td {
+  padding: 22px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 24px;
+  line-height: 1.35;
+  vertical-align: top;
+}
+
+.compare thead th {
+  font-size: 21px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  border-bottom: 2px solid var(--gold-deep);
+}
+
+.compare tbody th { font-weight: 800; width: 210px; }
+
+.compare td { color: var(--muted); }
+
+/* ---------- Сетка подборок ---------- */
+
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 6px; }
+
+.trio figure { display: grid; gap: 14px; }
+
+.trio img { width: 100%; height: 300px; object-fit: cover; display: block; border: 1px solid var(--line); }
+
+.trio h3 { font-size: 27px; font-weight: 800; }
+
+.trio p { font-size: 20px; color: var(--muted); }
+
+/* ---------- Шаги private gifting ---------- */
+
+.steps { display: grid; gap: 22px; margin-top: 8px; }
+
+.step {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 22px;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.slide--navy .step { border-color: rgba(214, 189, 138, .3); background: var(--navy-soft); }
+
+.step .step-no {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--gold-deep);
+  line-height: 1;
+}
+
+.slide--navy .step .step-no { color: var(--gold); }
+
+.step h3 { font-size: 27px; font-weight: 800; margin-bottom: 8px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.chip {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  font-size: 20px;
+  color: var(--muted);
+  background: var(--sand);
+  border-radius: 999px;
+}
+
+.slide--navy .chip { border-color: rgba(214, 189, 138, .28); background: rgba(214, 189, 138, .08); color: var(--on-navy-muted); }
+
+/* ---------- Контакты ---------- */
+
+.contacts { display: grid; gap: 18px; margin-top: 34px; }
+
+.contact-phone {
+  font-size: 62px;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  color: var(--gold);
+}
+
+.contact-links { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.contact-links a {
+  padding: 16px 28px;
+  border: 1px solid rgba(214, 189, 138, .55);
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--on-navy);
+}
+
+.contact-links a:hover { background: rgba(214, 189, 138, .14); border-color: var(--gold); }
+
+/* ---------- Условия ---------- */
+
+.terms { display: grid; gap: 26px; margin-top: 10px; }
+
+.term { padding-left: 30px; position: relative; }
+
+.term::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--gold-deep);
+}
+
+.term h3 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+
+.term p { font-size: 24px; line-height: 1.48; color: var(--muted); }
+
+/* ---------- Панель управления (только экран) ---------- */
+
+.controls {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  background: rgba(16, 25, 37, .88);
+  border: 1px solid rgba(214, 189, 138, .34);
+  border-radius: 999px;
+  color: #fff;
+  z-index: 20;
+}
+
+.controls button {
+  min-width: 40px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #e8e4dc;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.controls button:hover { background: rgba(214, 189, 138, .18); }
+
+.controls .cta {
+  background: var(--gold);
+  color: #171b22;
+  border-color: var(--gold);
+  padding: 0 18px;
+}
+
+.controls .cta:hover { background: #e7d4ad; }
+
+.controls .counter { font-size: 15px; font-weight: 800; letter-spacing: .06em; padding: 0 6px; color: #cfd5db; }
+
+.controls .sep { width: 1px; height: 22px; background: rgba(255, 255, 255, .2); }
+
+/* Полоса прогресса сверху */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: rgba(255, 255, 255, .1);
+  z-index: 20;
+}
+
+.progress i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s ease; }
+
+/* Подсказка о клавишах */
+.hint {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .45);
+  z-index: 20;
+}
+
+/* ---------- Печать / PDF ---------- */
+
+@media print {
+  /* 1080 x 1440 px при 96 dpi = 285.75 x 381 мм, то есть ровно 3:4 */
+  @page { size: 285.75mm 381mm; margin: 0; }
+
+  html, body { height: auto; background: #fff; }
+
+  .viewport { position: static; display: block; overflow: visible; }
+
+  .deck { width: auto; height: auto; transform: none !important; }
+
+  .slide {
+    position: static;
+    display: flex !important;
+    width: 1080px;
+    height: 1440px;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+
+  .controls, .progress, .hint { display: none !important; }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .controls { gap: 5px; padding: 7px 8px; }
+  .controls button { font-size: 14px; padding: 0 10px; min-width: 34px; }
+  .hint { display: none; }
+}
