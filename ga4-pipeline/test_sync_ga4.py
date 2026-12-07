@@ -50,5 +50,23 @@ class CollectorCalendarTest(unittest.TestCase):
         self.assertEqual(end.isoformat(), "2026-11-11")
 
 
+    def test_write_batches_groups_ranges_and_respects_limit(self):
+        items = [{"range": "'Sources'!A1", "values": [["x"] * 8 for _ in range(12)]},
+                 {"range": "'Countries'!A1", "values": [["y"] * 7 for _ in range(10)]}]
+        batches = list(module.write_batches(items, max_bytes=400, block_rows=3))
+        blocks = [block for batch in batches for block in batch]
+        self.assertEqual(len(blocks), 8)
+        self.assertLess(len(batches), len(blocks))
+        self.assertEqual(blocks[1]["range"], "'Sources'!A4")
+        self.assertEqual(sum(len(b["values"]) for b in blocks), 22)
+
+    def test_atomic_control_publish_and_tail_padding(self):
+        daily = module.pad_tail({"range": "'Daily'!A1", "values": [["date"]]}, 3, 9)
+        checks = {"range": "'Checks'!A1", "values": [["date"]]}
+        self.assertEqual(daily["values"][2], [""] * 9)
+        batches = list(module.write_batches([daily, checks]))
+        self.assertEqual(len(batches), 1)
+        self.assertEqual(len(batches[0]), 2)
+
 if __name__ == "__main__":
     unittest.main()
