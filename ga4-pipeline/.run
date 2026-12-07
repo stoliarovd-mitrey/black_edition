@@ -1,1 +1,1 @@
-Manual GA4 sync requested 2026-11-13 09:25 MSK. Refetch property-local completed days with synchronized preliminary statuses. Triggered via push path.
+2026-12-07: repair GA4 Sheets quota and refresh all report tabs; run regression tests before publishing.
