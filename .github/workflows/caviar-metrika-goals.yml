@@ -1,0 +1,35 @@
+name: Caviar Metrika goals to private Google Sheets
+on:
+  schedule:
+    - cron: "50 4 * * *" # 07:50 Moscow
+  workflow_dispatch:
+  push:
+    paths:
+      - 'metrika-pipeline/sync_goals.py'
+      - 'metrika-pipeline/test_sync_goals.py'
+      - '.github/workflows/caviar-metrika-goals.yml'
+permissions:
+  contents: read
+concurrency:
+  group: caviar-metrika-goals
+  cancel-in-progress: false
+jobs:
+  export-goals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check google-auth requests
+      - name: Test collector
+        run: |
+          python -m py_compile metrika-pipeline/sync_goals.py
+          python -m unittest discover -s metrika-pipeline -p "test_sync_goals.py" -v
+      - name: Export aggregate goals privately
+        env:
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+          GA4_SHEET_ID: ${{ vars.GA4_SHEET_ID }}
+        run: python metrika-pipeline/sync_goals.py
