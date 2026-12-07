@@ -23,4 +23,28 @@ class GoalCollectorTests(unittest.TestCase):
     def test_goal_groups(self):
         self.assertEqual(list(g.chunks([1,2,3,4,5],4)),[[1,2,3,4],[5]])
 
+
+    def test_recovery_splits_bad_batch(self):
+        from unittest.mock import patch
+        task=("ru","daily","2026-01-01","2026-12-06","all_goals",["1","2"])
+        def fake(t,token,stamp,settled,visits_only=False):
+            ids=t[5]
+            ok=ids==["1"] or (ids==["2"] and visits_only)
+            check=["ru","11882827","daily",t[2],t[3],t[4],",".join(ids),settled,"OK" if ok else "ERROR",1 if ok else 0,"" if ok else "API HTTP 400",stamp]
+            return [ids] if ok else [],check
+        with patch.object(g,"run_task",side_effect=fake):
+            out=g.recover_task(task,"token","stamp","2026-12-05")
+        self.assertEqual([x[1][6] for x in out],["1","2"])
+        self.assertTrue(all(x[1][8]=="OK" for x in out))
+
+    def test_unavailable_goal_remains_error(self):
+        from unittest.mock import patch
+        task=("ru","daily","2026-01-01","2026-12-06","all_goals",["1"])
+        def fake(*args,**kwargs):
+            return [],["ru","11882827","daily",task[2],task[3],task[4],"1","2026-12-05","ERROR",0,"API HTTP 400","stamp"]
+        with patch.object(g,"run_task",side_effect=fake):
+            out=g.recover_task(task,"token","stamp","2026-12-05")
+        self.assertEqual(out[0][1][8],"ERROR")
+        self.assertIn("visits-only",out[0][1][10])
+
 if __name__=="__main__": unittest.main()
