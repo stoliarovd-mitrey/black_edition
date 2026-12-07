@@ -2,6 +2,7 @@
 """GA4 → private Google Sheets for Caviar. No analytics data is stored in GitHub."""
 import json
 import os
+import random
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -41,12 +42,17 @@ def iso_date(s):
     return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
 
 def api_json(session, method, url, **kwargs):
-    for attempt in range(6):
+    for attempt in range(8):
         response = session.request(method, url, timeout=100, **kwargs)
         if response.ok:
             return response.json() if response.content else {}
-        if response.status_code in (429, 500, 502, 503, 504) and attempt < 5:
-            time.sleep(min(2 ** (attempt + 1), 32))
+        if response.status_code in (429, 500, 502, 503, 504) and attempt < 7:
+            # Sheets quotas reset on a minute timescale; honor Retry-After.
+            retry_after = response.headers.get("Retry-After", "")
+            delay = float(retry_after) if retry_after.isdigit() else 0
+            if response.status_code == 429:
+                delay = max(delay, 65)
+            time.sleep(max(delay, min(2 ** (attempt + 1), 90)) + random.uniform(0, 2))
             continue
         raise RuntimeError(f"{method} {url}: HTTP {response.status_code}: {response.text[:700]}")
 
@@ -120,6 +126,34 @@ def collection_window(site, collected_at_utc, bootstrap, refresh_days, full_back
 
 def day_status(day, settled_through):
     return "OK" if date.fromisoformat(day) <= settled_through else "PRELIMINARY"
+
+
+def write_batches(items, max_bytes=1_500_000, block_rows=1500):
+    """Group value ranges in a bounded number of HTTP requests."""
+    batch, size = [], 0
+    for item in items:
+        tab = item["range"].split("'")[1]
+        rows = item["values"]
+        for offset in range(0, len(rows), block_rows):
+            block = {"range": f"'{tab}'!A{offset + 1}", "values": rows[offset:offset + block_rows]}
+            block_size = len(json.dumps(block, ensure_ascii=True).encode("utf-8"))
+            if block_size > max_bytes:
+                raise RuntimeError(f"Single write block exceeds byte limit: {tab}")
+            if batch and size + block_size > max_bytes:
+                yield batch
+                batch, size = [], 0
+            batch.append(block)
+            size += block_size
+    if batch:
+        yield batch
+
+
+def pad_tail(item, previous_size, width):
+    """Clear stale rows as part of the write, without a separate clear request."""
+    result = dict(item)
+    rows = item["values"]
+    result["values"] = rows + [[""] * width for _ in range(max(0, previous_size - len(rows)))]
+    return result
 
 
 def main():
@@ -203,21 +237,41 @@ def main():
     if grid_updates:
         api_json(session, "POST", f"https://sheets.googleapis.com/v4/spreadsheets/{SPREADSHEET_ID}:batchUpdate",
                  json={"requests": grid_updates})
-    # Write before clearing tails so a failed run does not first erase the whole workbook.
-    # All CRM_* tabs are left untouched.
-    for item in payload:
-        tab = item["range"].split("'")[1]
-        rows = item["values"]
-        for offset in range(0, len(rows), 1500):
-            block = rows[offset:offset + 1500]
-            api_json(session, "POST", sheets_url("values:batchUpdate"),
-                     json={"valueInputOption": "RAW",
-                           "data": [{"range": f"'{tab}'!A{offset + 1}", "values": block}]})
-        previous_size = len(existing[tab]) + 1
-        if previous_size > len(rows):
-            api_json(session, "POST", sheets_url("values:batchClear"),
-                     json={"ranges": [f"'{tab}'!A{len(rows) + 1}:Z{previous_size}"]})
-        print(f"Sheet {tab}: {len(rows) - 1} data rows stored")
+    by_tab = {item["range"].split("'")[1]: item for item in payload}
+    padded = {
+        tab: pad_tail(item, len(existing[tab]) + 1, len(TABS[tab]))
+        for tab, item in by_tab.items()
+    }
+    # Invalidate refreshed dates before touching detail tabs. If a write fails,
+    # consumers cannot mistake a partly refreshed window for confirmed data.
+    pending = []
+    for row in by_tab["Checks"]["values"][1:]:
+        site = str(row[1])
+        if site in windows and str(row[0]) >= windows[site][0].isoformat():
+            pending.append([row[0], site, stamp, "SYNC_IN_PROGRESS", "Detail refresh not yet committed"])
+        else:
+            pending.append(row)
+    pending_item = pad_tail(
+        {"range": "'Checks'!A1", "values": [TABS["Checks"]] + pending},
+        len(existing["Checks"]) + 1, len(TABS["Checks"])
+    )
+    def send(batch):
+        api_json(session, "POST", sheets_url("values:batchUpdate"),
+                 json={"valueInputOption": "RAW", "data": batch})
+
+    # The two small control tabs must be published together in one atomic API request.
+    final = list(write_batches([padded["Daily"], padded["Checks"]]))
+    if len(final) != 1:
+        raise RuntimeError("Daily and Checks exceed atomic publish budget")
+    for batch in write_batches([pending_item]):
+        send(batch)
+    details = [padded[tab] for tab in REPORTS if tab != "Daily"]
+    for batch in write_batches(details):
+        send(batch)
+        time.sleep(2)  # Leave headroom for other collectors using the same account.
+    send(final[0])
+    for tab, item in by_tab.items():
+        print(f"Sheet {tab}: {len(item['values']) - 1} data rows stored")
     print("Synced per-property local completed dates into private Google Sheet")
 
 if __name__ == "__main__":
