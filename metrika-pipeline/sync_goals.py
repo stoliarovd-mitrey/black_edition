@@ -53,7 +53,17 @@ def api(session, method, url, **kwargs):
         if r.ok:
             return r.json() if r.content else {}
         if r.status_code not in (429,500,502,503,504) or attempt == 6:
-            raise ApiError("API HTTP " + str(r.status_code))
+            # Do not log response text or URLs; only a bounded API error code.
+            code = ""
+            try:
+                body = r.json()
+                errors = body.get("errors") or []
+                raw = errors[0].get("error_type","") if errors else ""
+                if re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}",str(raw)):
+                    code = " [" + str(raw) + "]"
+            except (ValueError, TypeError, AttributeError, IndexError):
+                pass
+            raise ApiError("API HTTP " + str(r.status_code) + code)
         retry = r.headers.get("Retry-After","")
         time.sleep(max(int(retry) if retry.isdigit() else 0, 65 if r.status_code == 429 else 2 ** attempt) + random.random())
 
@@ -126,16 +136,16 @@ def report(s, market, start, end, dims, goals, reaches=False):
 def row_status(day, settled, flags):
     return "LIMITED" if flags else "PRELIMINARY" if day>settled else "OK"
 
-def run_task(task,token,stamp,settled):
+def run_task(task,token,stamp,settled,visits_only=False):
     market,grain,start,end,name,goals=task
     batch=",".join(goals) if grain=="daily" else "core"
     dim=["ym:s:date"] if grain=="daily" else DIMS[name] if grain=="month" else ["ym:s:date"]+DIMS[name]
     s=client(token)
     try:
-        rows,flags=report(s,market,start,end,dim,goals,grain=="daily")
+        rows,flags=report(s,market,start,end,dim,goals,grain=="daily" and not visits_only)
         # Merge redacted dimensions within the same aggregate; counts are additive
         # within a report but must not be summed across reports or goals.
-        groups=defaultdict(lambda:[0]*(1+len(goals)*(2 if grain=="daily" else 1)))
+        groups=defaultdict(lambda:[0]*(1+len(goals)*(2 if grain=="daily" and not visits_only else 1)))
         for ds,ms in rows:
             if grain!="month" and not ds[0]:
                 raise ApiError("Missing day dimension")
@@ -149,13 +159,15 @@ def run_task(task,token,stamp,settled):
             day=ds[0] if grain!="month" else ""
             status=row_status(day or end,settled,flags)
             if grain=="daily":
-                vals={g:{"visits":ms[1+2*i],"reaches":ms[2+2*i]} for i,g in enumerate(goals)}
+                vals={g:{"visits":ms[1+i] if visits_only else ms[1+2*i], "reaches":None if visits_only else ms[2+2*i]} for i,g in enumerate(goals)}
                 out.append([market,COUNTERS[market],day,batch,ms[0],j(vals),status,stamp])
             else:
                 vals=dict(zip(goals,ms[1:]))
                 out.append([market,COUNTERS[market],grain,start,end,name,day,j(dict(zip(DIMS[name],ds if grain=="month" else ds[1:]))),ms[0],j(vals),status,stamp])
         status="LIMITED" if flags else "EMPTY" if not out else "OK"
         note=",".join(flags)
+        if visits_only:
+            note=(note+"; reaches unavailable; visits only").strip("; ")
         if grain=="daily" and len(groups)!=(date.fromisoformat(end)-date.fromisoformat(start)).days+1:
             status="LIMITED" if out else "EMPTY"
             note=(note+"; missing dates").strip("; ")
@@ -164,6 +176,23 @@ def run_task(task,token,stamp,settled):
         return [],[market,COUNTERS[market],grain,start,end,name,batch,settled,"ERROR",0,str(e) if isinstance(e,ApiError) else type(e).__name__,stamp]
     finally:
         s.close()
+
+def recover_task(task,token,stamp,settled):
+    """Isolate HTTP 400 errors; never suppress valid goals in a failed batch."""
+    rows,check=run_task(task,token,stamp,settled)
+    if task[1]!="daily" or check[8]!="ERROR" or "HTTP 400" not in check[10]:
+        return [(rows,check)]
+    goals=task[5]
+    if len(goals)>1:
+        middle=len(goals)//2
+        return recover_task(task[:5]+(goals[:middle],),token,stamp,settled)+recover_task(task[:5]+(goals[middle:],),token,stamp,settled)
+    # Some goal types may not support reaches. Try the independently useful
+    # goal-visit metric, keeping reaches null rather than inventing zero.
+    fallback,fc=run_task(task,token,stamp,settled,visits_only=True)
+    if fc[8] in ("OK","LIMITED"):
+        return [(fallback,fc)]
+    check[10]=(check[10]+"; visits-only: "+fc[10])[:500]
+    return [(rows,check)]
 
 def get_tab(s,base,name):
     try:
@@ -276,10 +305,11 @@ def main():
             tasks.append((market,"recent",lo.isoformat(),end.isoformat(),name,core))
     daily=[];detail=[x for x in old_detail if len(x)>=12 and x[2]=="month" and tuple(x[0:1]+x[3:6]) in preserve]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for task,(rows,check) in zip(tasks,pool.map(lambda t:run_task(t,token,stamp,settled),tasks)):
-            checks.append(check)
-            (daily if task[1]=="daily" else detail).extend(rows)
-            print(task[0],task[1],task[4],check[8],flush=True)
+        for task,results in zip(tasks,pool.map(lambda t:recover_task(t,token,stamp,settled),tasks)):
+            for rows,check in results:
+                checks.append(check)
+                (daily if task[1]=="daily" else detail).extend(rows)
+                print(task[0],task[1],task[4],check[8],check[10] if check[8]=="ERROR" else "",flush=True)
     tabs={CATALOG:catalog,DAILY:daily,DETAIL:detail,CHECK:checks}
     tabs={k:[HEADERS[k]]+v for k,v in tabs.items()}
     publish(g,base,tabs,existing)
