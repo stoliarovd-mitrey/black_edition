@@ -1,0 +1,32 @@
+name: Read product configurator pricing mechanism
+on:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-price-mechanism.yml'
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,json,re
+          from bs4 import BeautifulSoup
+          base='https://caviar.global/'
+          s=requests.Session();s.headers['User-Agent']='Mozilla/5.0'
+          soup=BeautifulSoup(s.get(base+'on-stock/black-prince_id28865',timeout=20).text,'html.parser')
+          src=s.get(base+'tpl/js/vp_card2025.js',timeout=20).text
+          data={'js':src[:35000],'forms':[str(f)[:16000] for f in soup.find_all('form') if f.select_one('select[name=model]') or f.select_one('select[name=storage]')]}
+          open('holiday-edition-catalog/price-mechanism.json','w').write(json.dumps(data,ensure_ascii=False))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-edition-catalog/price-mechanism.json
+          git commit -m "Inspect public configurator pricing logic"
+          git pull --rebase origin main
+          git push origin HEAD:main
