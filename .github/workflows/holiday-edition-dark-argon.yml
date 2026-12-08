@@ -1,0 +1,25 @@
+name: Capture original Dark Argon product page
+on:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-dark-argon.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fL --retry 2 -A 'Mozilla/5.0' https://caviar.global/on-stock/silver_id28978 -o holiday-edition-catalog/dark-argon-original.html
+          test -s holiday-edition-catalog/dark-argon-original.html
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-edition-catalog/dark-argon-original.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture original Dark Argon product page"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
