@@ -1,0 +1,26 @@
+name: Holiday Edition catalog media
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'holiday-edition-catalog/sync_media.py'
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow
+      - run: python holiday-edition-catalog/sync_media.py
+      - name: Commit verified original catalog photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-edition-catalog/media.json holiday-edition-catalog/images
+          if ! git diff --cached --quiet; then
+            git commit -m "Add original Caviar showroom product photography"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
