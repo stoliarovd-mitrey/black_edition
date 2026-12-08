@@ -1,0 +1,28 @@
+name: Snapshot original Caviar showroom
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-original.yml'
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact original HTML
+        run: |
+          curl -fL --retry 2 -A 'Mozilla/5.0' https://caviar.global/on-stock/ -o holiday-edition-catalog/original.html
+          test -s holiday-edition-catalog/original.html
+      - name: Commit source snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-edition-catalog/original.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture original Caviar showroom HTML"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
