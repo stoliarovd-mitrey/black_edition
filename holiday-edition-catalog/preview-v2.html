@@ -48,8 +48,29 @@
 .vproduct-list .item.holiday-feature .holiday-new-price{white-space:nowrap}
 
 @media(max-width:600px){.page-text-banner .holiday-copy,.page-text-banner .holiday-copy p{font-size:15px}.page-text-banner .holiday-copy h2{font-size:24px}.page-text-banner .holiday-copy .holiday-slogan{font-size:17px}.page-text-banner .holiday-copy .holiday-term{margin-bottom:18px}.vproduct-list .item.holiday-feature .holiday-quantity{top:6px;left:6px;padding:5px 7px;font-size:9px}.vproduct-list .item.holiday-feature .holiday-price-label{font-size:11px}}
+
+/* Holiday copy overlays the existing Caviar showroom video. */
+.page-video-banner.holiday-video {position:relative!important;overflow:hidden!important;isolation:isolate;background:#111;min-height:360px}
+.page-video-banner.holiday-video video {display:block!important;width:100%!important;height:auto;min-height:360px;object-fit:cover;object-position:center}
+.page-video-banner .holiday-video-copy {position:absolute!important;inset:0!important;z-index:2;display:flex!important;align-items:flex-end;justify-content:flex-start;box-sizing:border-box;padding:clamp(24px,4vw,64px);padding-bottom:clamp(38px,5vw,76px);background:linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.48) 44%,rgba(0,0,0,.04) 92%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 72%);pointer-events:none;text-align:left!important}
+.holiday-video-copy .holiday-video-inner {width:100%;max-width:740px;font-family:"Nunito Sans",sans-serif;color:white;text-align:left!important}
+.holiday-video-copy h2 {font-family:inherit!important;color:#fff!important;text-align:left!important;font-size:clamp(30px,3.2vw,54px)!important;font-weight:400;line-height:1.12!important;margin:0 0 12px!important;letter-spacing:.025em}
+.holiday-video-copy p {font-family:inherit!important;color:#fff!important;text-align:left!important;font-size:clamp(15px,1.15vw,19px)!important;line-height:1.48!important;margin:0 0 12px!important;max-width:700px}
+.holiday-video-copy p.holiday-slogan {font-weight:600;font-size:clamp(19px,1.65vw,26px)!important;margin-bottom:14px!important}
+.holiday-video-copy p.holiday-term {color:#e2d2ac!important;font-size:clamp(13px,1vw,16px)!important;margin:0!important}
+.page-video-banner.holiday-video .btn-mute {z-index:4!important}
+.page-text-banner .holiday-copy .showroom-details {margin-top:0!important}
+@media(max-width:640px){
+.page-video-banner.holiday-video {min-height:410px}
+.page-video-banner.holiday-video video {height:410px!important;min-height:410px;object-position:center}
+.page-video-banner .holiday-video-copy {padding:20px 18px 40px;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.63) 55%,rgba(0,0,0,.12))}
+.holiday-video-copy h2 {font-size:29px!important;margin-bottom:9px!important}
+.holiday-video-copy p {font-size:14px!important;line-height:1.4!important;margin-bottom:10px!important}
+.holiday-video-copy p.holiday-slogan {font-size:17px!important;margin-bottom:10px!important}
+.holiday-video-copy p.holiday-term {font-size:12px!important}
+}
 </style>
-<meta name="holiday-revision" content="2026-12-08-price-fix-v2">
+<meta name="holiday-revision" content="2026-12-08-video-overlay-v3">
 </head>
 <body class="p_on-stock   lang-en">
 
@@ -378,21 +399,23 @@
         <div class="pageheader"><h1>Dubai Showroom</h1></div>
         
     
-    <section class="page-banner page-video-banner videoplayer">
+    <section class="page-banner page-video-banner videoplayer holiday-video" aria-labelledby="holiday-edition-title">
 	 <video controls playsinline muted autoplay loop poster="./_banners/on-stock/resize/en_1920.webp?_=50844">
     	    <source src="./_banners/on-stock/resize/en_540.mp4?_=1133700" media="(max-width: 540px)"><source src="./_banners/on-stock/resize/en_720.mp4?_=1811916" media="(max-width: 720px)"><source src="./_banners/on-stock/resize/en_960.mp4?_=2951134" media="(max-width: 960px)"><source src="./_banners/on-stock/resize/en_980.mp4?_=3027117" media="(max-width: 980px)"><source src="./_banners/on-stock/resize/en_1140.mp4?_=3957482" media="(max-width: 1140px)"><source src="./_banners/on-stock/resize/en_1920.mp4?_=11080047" media="(max-width: 1920px)">
             <source src="./_banners/on-stock/en.mp4?_=12444278">
         </video>
+<div class="holiday-video-copy"><div class="holiday-video-inner">
+<h2 id="holiday-edition-title">Holiday Edition</h2>
+    <p class="holiday-slogan">Exclusive Holiday Prices. Immediate Shipping.</p>
+    <p>This holiday season, discover selected handcrafted iPhone 18 Pro Max and iPhone Duo models at exclusive prices. Only one piece of each featured model is available for immediate shipping.</p>
+    <p class="holiday-term">Offer valid until December 24, 2026, or until sold out.</p>
+</div></div>
         <div class="btn-mute"><img src="./tpl/img/icon-sound-off.png"></div>
     </section>
     
     
     
-    <section class="page-banner page-text-banner" aria-labelledby="holiday-edition-title"><div class="holiday-copy">
-    <h2 id="holiday-edition-title">Holiday Edition</h2>
-    <p class="holiday-slogan">Exclusive Holiday Prices. Immediate Shipping.</p>
-    <p>This holiday season, discover selected handcrafted iPhone 18 Pro Max and iPhone Duo models at exclusive prices. Only one piece of each featured model is available for immediate shipping.</p>
-    <p class="holiday-term">Offer valid until December 24, 2026, or until sold out.</p>
+    <section class="page-banner page-text-banner"><div class="holiday-copy">
     <div class="showroom-details">
         <p>We invite you to discover these and other Caviar creations in person at our Dubai showroom.</p>
         <p>Caviar Showroom Address:<br>United Arab Emirates<br>Office 516, Tamani Arts Tower, Business Bay<br>Dubai</p>
