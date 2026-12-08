@@ -42,7 +42,11 @@
 .vproduct-list .item.holiday-feature .image {position:relative}
 .vproduct-list .item.holiday-feature .holiday-quantity {position:absolute;z-index:2;top:10px;left:10px;display:inline-block;padding:6px 10px;background:#a99975;color:#111;border:0;border-radius:0;font-family:"Nunito Sans",sans-serif;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.055em;white-space:nowrap;pointer-events:none}
 .vproduct-list .item.holiday-feature .holiday-price-label {color:#c7b58e;font-family:"Nunito Sans",sans-serif;font-size:12px;font-weight:600;line-height:1.25;margin:5px 0 3px}
-.vproduct-list .item.holiday-feature .holiday-storage {font-size:12px;color:inherit;opacity:.75;line-height:1.25;margin:0 0 4px}
+.vproduct-list .item.holiday-feature .price.holiday-price{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.vproduct-list .item.holiday-feature .holiday-old-price{font-family:"Nunito Sans",sans-serif;font-size:.76em;line-height:1.3;color:#a3a3a3;font-weight:400;text-decoration:line-through}
+.vproduct-list .item.holiday-feature .holiday-old-price[hidden]{display:none!important}
+.vproduct-list .item.holiday-feature .holiday-new-price{white-space:nowrap}
+
 @media(max-width:600px){.page-text-banner .holiday-copy,.page-text-banner .holiday-copy p{font-size:15px}.page-text-banner .holiday-copy h2{font-size:24px}.page-text-banner .holiday-copy .holiday-slogan{font-size:17px}.page-text-banner .holiday-copy .holiday-term{margin-bottom:18px}.vproduct-list .item.holiday-feature .holiday-quantity{top:6px;left:6px;padding:5px 7px;font-size:9px}.vproduct-list .item.holiday-feature .holiday-price-label{font-size:11px}}
 </style>
 </head>
@@ -427,13 +431,9 @@
                         
                         <p class="cat">Custom<br> iPhone Duo</p>
                         <p class="name">Dark Argon</p>
-<p class="holiday-storage">512 GB</p>
 <p class="holiday-price-label">Exclusive Holiday Price</p>
                         
-                        <div class="price">
-                            <span>$11 890</span>
-                            
-                        </div>
+                        <div class="price holiday-price"><del class="holiday-old-price">$12 490</del><span class="holiday-new-price">$11 890</span></div>
                         <button type="button" class="btn btn-passive">More</button>
                         
                         
@@ -468,13 +468,9 @@
                         
                         <p class="cat">Custom<br> iPhone Duo</p>
                         <p class="name">Titanium</p>
-<p class="holiday-storage">512 GB</p>
 <p class="holiday-price-label">Exclusive Holiday Price</p>
                         
-                        <div class="price">
-                            <span>$12 190</span>
-                            
-                        </div>
+                        <div class="price holiday-price"><del class="holiday-old-price">$12 770</del><span class="holiday-new-price">$12 190</span></div>
                         <button type="button" class="btn btn-passive">More</button>
                         
                         
@@ -509,13 +505,9 @@
                         
                         <p class="cat">Custom<br> iPhone Duo</p>
                         <p class="name">Dark Cherry</p>
-<p class="holiday-storage">512 GB</p>
 <p class="holiday-price-label">Exclusive Holiday Price</p>
                         
-                        <div class="price">
-                            <span>$12 390</span>
-                            
-                        </div>
+                        <div class="price holiday-price"><del class="holiday-old-price">$13 060</del><span class="holiday-new-price">$12 390</span></div>
                         <button type="button" class="btn btn-passive">More</button>
                         
                         
@@ -550,13 +542,9 @@
                         
                         <p class="cat">Custom<br> iPhone 18 Pro Max</p>
                         <p class="name">Black Prince</p>
-<p class="holiday-storage">512 GB</p>
 <p class="holiday-price-label">Exclusive Holiday Price</p>
                         
-                        <div class="price">
-                            <span>$9 990</span>
-                            
-                        </div>
+                        <div class="price holiday-price"><del class="holiday-old-price">$10 560</del><span class="holiday-new-price">$9 990</span></div>
                         <button type="button" class="btn btn-passive">More</button>
                         
                         
@@ -591,13 +579,9 @@
                         
                         <p class="cat">Custom<br> iPhone 18 Pro Max</p>
                         <p class="name">Burgundy</p>
-<p class="holiday-storage">512 GB</p>
 <p class="holiday-price-label">Exclusive Holiday Price</p>
                         
-                        <div class="price">
-                            <span>$10 490</span>
-                            
-                        </div>
+                        <div class="price holiday-price"><del class="holiday-old-price">$10 990</del><span class="holiday-new-price">$10 490</span></div>
                         <button type="button" class="btn btn-passive">More</button>
                         
                         
@@ -1302,6 +1286,13 @@
 
 
 
+<script id="holiday-verified-prices">
+(function(){
+var products={"28862":["emperor_id28862",10490],"28865":["black-prince_id28865",9990],"28880":["dark-cherry_id28880",12390],"28882":["titanium_id28882",12190],"28978":["silver_id28978",11890]};
+function price(v){var m=String(v||"").match(/\$\s*([\d,\s\u00a0]+)/);return m?Number(m[1].replace(/\D/g,"")):0;}
+fetch(new URL("verified-config-prices.json",window.location.href),{cache:"no-cache"}).then(function(r){if(!r.ok)throw Error("not available");return r.json();}).then(function(data){Object.keys(products).forEach(function(id){var item=products[id],v=data[item[0]],n=price(v&&v.price);if(!v||v.error||!/512/i.test(v.storage||"")||((id==="28865"||id==="28862")&&!/Pro Max/i.test(v.model||""))||n<=item[1]||n===price(v.base))return;var el=document.querySelector('.holiday-feature[data-id="'+id+'"] .holiday-old-price');if(el){el.textContent="$"+n.toLocaleString("en-US").replace(/,/g," ");el.hidden=false;}});}).catch(function(){});
+})();
+</script>
 </body>
 </html>
 
