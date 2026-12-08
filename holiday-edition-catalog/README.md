@@ -1,9 +1,5 @@
-# Holiday Edition — Dubai Showroom preview
+# Holiday Edition – original Caviar catalog copy
 
-Separate GitHub Pages prototype. The live Caviar site is not modified.
+The preview is based on the exact HTML snapshot of https://caviar.global/on-stock/ captured in original.html. Original header, video, text banner, grid, photos, product order, footer, Nunito Sans and original Caviar styles are retained. The holiday intro, five 512 GB offer prices, and a separate quantity badge are the only visible additions. Other catalog cards remain unchanged. Preview tracking/quiz scripts are disabled. Original assets and styles are served from caviar.global through the original base URL. Product links point to the live site; checkout and live inventory are not changed.
 
-16 products from the December 8 catalog snapshot. Five featured 512 GB configurations have the provided special prices and a separate "Only 1 Available" quantity marker. No unverified previous configuration prices are shown for those five; the two existing watch discounts are preserved. Other prices and order follow the snapshot.
-
-Original product photos are retrieved by the catalog media workflow. If unavailable, a card shows a link to the original product rather than substituting an unrelated photograph. Source: https://caviar.global/on-stock/
-
-Offer copy: until December 24, 2026, while available. The preview does not track live stock or alter checkout prices.
+Note: the published catalog showed base Pro/Pro Max prices of $9,700 and $10,130 for Black Prince and Burgundy. The holiday prices apply specifically to Pro Max 512 GB, so no unsupported crossed-out prices are displayed.
