@@ -1,0 +1,45 @@
+name: Verify original holiday configuration prices
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-original-prices.yml'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - name: Read original product price data
+        run: |
+          python - <<'PY'
+          import requests, re, json
+          from bs4 import BeautifulSoup
+          ids=['silver_id28978','titanium_id28882','dark-cherry_id28880','black-prince_id28865','emperor_id28862']
+          result={}
+          for slug in ids:
+              r=requests.get('https://caviar.global/on-stock/'+slug,headers={'User-Agent':'Mozilla/5.0'},timeout=25)
+              r.raise_for_status()
+              soup=BeautifulSoup(r.text,'html.parser')
+              matches=[]
+              for el in soup.find_all(['input','option','select','label','button','div','span','script']):
+                  attrs=str(el.attrs)
+                  st=el.get_text(' ',strip=True)
+                  if (re.search(r'512|pro max|price|cost',attrs,re.I) or (len(st)<450 and re.search(r'512\s*(GB|Gb|gb)|18 Pro Max|\$\s*[0-9]',st,re.I))) and len(str(el))<12000:
+                      matches.append(str(el)[:10000])
+              result[slug]={'matches':matches[:180],'scripts':[str(x)[:12000] for x in soup.find_all('script') if re.search(r'512|price|cost',x.get_text(),re.I)][:12]}
+          open('holiday-edition-catalog/original-prices.json','w').write(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - name: Save source excerpts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-edition-catalog/original-prices.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture original product configuration pricing"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
