@@ -1,0 +1,50 @@
+name: Verify published Holiday catalog
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-verify-published.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - name: Verify real published page
+        run: |
+          python - <<'PY'
+          import time,json
+          from playwright.sync_api import sync_playwright
+          url='https://stoliarovd-mitrey.github.io/black_edition/holiday-edition-catalog/preview-v2.html'
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page(viewport={'width':1440,'height':1000})
+              for i in range(12):
+                  try:
+                      response=page.goto(url+'?check='+str(i),wait_until='domcontentloaded',timeout=15000)
+                      if response and response.ok and page.locator('meta[name=holiday-revision]').count():break
+                  except Exception as exc: print(str(exc))
+                  time.sleep(5)
+              page.wait_for_timeout(1200)
+              cards=page.locator('.holiday-feature')
+              assert cards.count()==5, cards.count()
+              assert '512 GB' not in page.locator('.vproduct-list').inner_text()
+              rows=[]
+              for card in cards.all():
+                  old=card.locator('.holiday-old-price')
+                  assert old.is_visible(), 'Old price invisible'
+                  assert old.evaluate('(e)=>getComputedStyle(e).textDecorationLine').find('line-through')>=0
+                  rows.append({'name':card.locator('.name').inner_text(),'old':old.inner_text(),'new':card.locator('.holiday-new-price').inner_text(),'decoration':old.evaluate('(e)=>getComputedStyle(e).textDecorationLine')})
+              print(json.dumps(rows,ensure_ascii=False))
+              cards.first.scroll_into_view_if_needed()
+              page.screenshot(path='verified-catalog.png')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-catalog
+          path: verified-catalog.png
