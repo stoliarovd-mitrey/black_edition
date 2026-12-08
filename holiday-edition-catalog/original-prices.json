@@ -1,0 +1,63 @@
+{
+  "silver_id28978": {
+    "matches": [
+      "<div class=\"price\"><div>$<span>12 130</span></div></div>",
+      "<div>$<span>12 130</span></div>",
+      "<div class=\"cart_item\">\n<label>Choose a memory</label>\n<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"315\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"317\"> 1 Tb</option><option class=\"\" data-article=\"2046\" value=\"335\"> 2 TB</option>\n</select>\n</div>",
+      "<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"315\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"317\"> 1 Tb</option><option class=\"\" data-article=\"2046\" value=\"335\"> 2 TB</option>\n</select>",
+      "<option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option>",
+      "<script src=\"./tpl/js/vp_card2025.js?_=1796735124\" type=\"text/javascript\"></script>"
+    ],
+    "scripts": []
+  },
+  "titanium_id28882": {
+    "matches": [
+      "<div class=\"price\"><div>$<span>12 410</span></div></div>",
+      "<div>$<span>12 410</span></div>",
+      "<div class=\"cart_item\">\n<label>Choose a memory</label>\n<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"315\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"317\"> 1 Tb</option><option class=\"\" data-article=\"2046\" value=\"335\"> 2 TB</option>\n</select>\n</div>",
+      "<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"315\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"317\"> 1 Tb</option><option class=\"\" data-article=\"2046\" value=\"335\"> 2 TB</option>\n</select>",
+      "<option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option>",
+      "<script src=\"./tpl/js/vp_card2025.js?_=1796735124\" type=\"text/javascript\"></script>"
+    ],
+    "scripts": []
+  },
+  "dark-cherry_id28880": {
+    "matches": [
+      "<div class=\"price\"><div>$<span>12 700</span></div></div>",
+      "<div>$<span>12 700</span></div>",
+      "<div class=\"cart_item\">\n<label>Choose a memory</label>\n<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"315\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"317\"> 1 Tb</option><option class=\"\" data-article=\"2046\" value=\"335\"> 2 TB</option>\n</select>\n</div>",
+      "<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"315\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"317\"> 1 Tb</option><option class=\"\" data-article=\"2046\" value=\"335\"> 2 TB</option>\n</select>",
+      "<option class=\"\" data-article=\"512\" value=\"316\"> 512 gb</option>",
+      "<script src=\"./tpl/js/vp_card2025.js?_=1796735125\" type=\"text/javascript\"></script>"
+    ],
+    "scripts": []
+  },
+  "black-prince_id28865": {
+    "matches": [
+      "<div class=\"price\"><div>$<span>9 700</span></div></div>",
+      "<div>$<span>9 700</span></div>",
+      "<div class=\"cart_item\">\n<label>Choose a model</label>\n<select name=\"model\">\n<option class=\"\" data-article=\"18pro\" selected=\"\" value=\"307\"> iPhone 18 Pro</option><option class=\"\" data-article=\"18max\" value=\"306\"> iPhone 18 Pro Max</option>\n</select>\n</div>",
+      "<select name=\"model\">\n<option class=\"\" data-article=\"18pro\" selected=\"\" value=\"307\"> iPhone 18 Pro</option><option class=\"\" data-article=\"18max\" value=\"306\"> iPhone 18 Pro Max</option>\n</select>",
+      "<option class=\"\" data-article=\"18max\" value=\"306\"> iPhone 18 Pro Max</option>",
+      "<div class=\"cart_item\">\n<label>Choose a memory</label>\n<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"287\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"288\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"289\"> 1 Tb</option><option class=\"\" data-article=\"2048\" value=\"290\"> 2 Tb</option>\n</select>\n</div>",
+      "<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"287\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"288\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"289\"> 1 Tb</option><option class=\"\" data-article=\"2048\" value=\"290\"> 2 Tb</option>\n</select>",
+      "<option class=\"\" data-article=\"512\" value=\"288\"> 512 gb</option>",
+      "<script src=\"./tpl/js/vp_card2025.js?_=1796735126\" type=\"text/javascript\"></script>"
+    ],
+    "scripts": []
+  },
+  "emperor_id28862": {
+    "matches": [
+      "<div class=\"price\"><div>$<span>10 130</span></div></div>",
+      "<div>$<span>10 130</span></div>",
+      "<div class=\"cart_item\">\n<label>Choose a model</label>\n<select name=\"model\">\n<option class=\"\" data-article=\"18pro\" selected=\"\" value=\"307\"> iPhone 18 Pro</option><option class=\"\" data-article=\"18max\" value=\"306\"> iPhone 18 Pro Max</option>\n</select>\n</div>",
+      "<select name=\"model\">\n<option class=\"\" data-article=\"18pro\" selected=\"\" value=\"307\"> iPhone 18 Pro</option><option class=\"\" data-article=\"18max\" value=\"306\"> iPhone 18 Pro Max</option>\n</select>",
+      "<option class=\"\" data-article=\"18max\" value=\"306\"> iPhone 18 Pro Max</option>",
+      "<div class=\"cart_item\">\n<label>Choose a memory</label>\n<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"287\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"288\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"289\"> 1 Tb</option><option class=\"\" data-article=\"2048\" value=\"290\"> 2 Tb</option>\n</select>\n</div>",
+      "<select name=\"storage\">\n<option class=\"\" data-article=\"256\" selected=\"\" value=\"287\"> 256 gb</option><option class=\"\" data-article=\"512\" value=\"288\"> 512 gb</option><option class=\"\" data-article=\"1024\" value=\"289\"> 1 Tb</option><option class=\"\" data-article=\"2048\" value=\"290\"> 2 Tb</option>\n</select>",
+      "<option class=\"\" data-article=\"512\" value=\"288\"> 512 gb</option>",
+      "<script src=\"./tpl/js/vp_card2025.js?_=1796735126\" type=\"text/javascript\"></script>"
+    ],
+    "scripts": []
+  }
+}
