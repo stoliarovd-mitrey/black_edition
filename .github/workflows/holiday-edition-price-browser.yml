@@ -1,0 +1,49 @@
+name: Verify selected configuration prices in browser
+on:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-price-browser.yml'
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          result={}
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page()
+              for slug in ['silver_id28978','titanium_id28882','dark-cherry_id28880','black-prince_id28865','emperor_id28862']:
+                  try:
+                      page.goto('https://caviar.global/on-stock/'+slug,wait_until='domcontentloaded',timeout=25000)
+                      price=page.locator('.vproduct-card .price').first
+                      if price.count()==0: price=page.locator('.price').first
+                      before=price.inner_text()
+                      model=page.locator('select[name=model]').first
+                      if model.count() and model.locator('option[value="306"]').count():
+                          model.select_option('306')
+                          page.wait_for_timeout(1300)
+                      storage=page.locator('select[name=storage]').first
+                      storage.select_option(storage.locator('option[data-article="512"]').get_attribute('value'))
+                      page.wait_for_timeout(2500)
+                      result[slug]={'base':before,'price':price.inner_text(),'storage':storage.locator('option:checked').inner_text(),'model':model.locator('option:checked').inner_text() if model.count() else 'Duo'}
+                  except Exception as e:
+                      result[slug]={'error':str(e)}
+              browser.close()
+          open('holiday-edition-catalog/verified-config-prices.json','w').write(json.dumps(result,indent=2,ensure_ascii=False))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holiday-edition-catalog/verified-config-prices.json
+          git commit -m "Record actual selected configuration prices"
+          git pull --rebase origin main
+          git push origin HEAD:main
