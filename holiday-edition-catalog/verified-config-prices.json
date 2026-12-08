@@ -1,0 +1,32 @@
+{
+  "silver_id28978": {
+    "base": "$12 130",
+    "price": "$12 490",
+    "storage": " 512 gb",
+    "model": " iPhone Duo"
+  },
+  "titanium_id28882": {
+    "base": "$12 410",
+    "price": "$12 770",
+    "storage": " 512 gb",
+    "model": " iPhone Duo"
+  },
+  "dark-cherry_id28880": {
+    "base": "$12 700",
+    "price": "$13 060",
+    "storage": " 512 gb",
+    "model": " iPhone Duo"
+  },
+  "black-prince_id28865": {
+    "base": "$9 700",
+    "price": "$10 560",
+    "storage": " 512 gb",
+    "model": " iPhone 18 Pro Max"
+  },
+  "emperor_id28862": {
+    "base": "$10 130",
+    "price": "$10 990",
+    "storage": " 512 gb",
+    "model": " iPhone 18 Pro Max"
+  }
+}
