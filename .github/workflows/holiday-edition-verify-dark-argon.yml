@@ -1,0 +1,48 @@
+name: Verify published Dark Argon price layout
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/holiday-edition-verify-dark-argon.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - name: Check actual public page
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          url='https://stoliarovd-mitrey.github.io/black_edition/holiday-edition-catalog/dark-argon.html?v=4'
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page(viewport={'width':1747,'height':960})
+              response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+              assert response.ok, response.status
+              page.wait_for_timeout(2000)
+              offer=page.locator('.holiday-product-offer')
+              assert offer.count()==1
+              assert offer.locator('.holiday-shipping,.holiday-term').count()==0, 'Old lines still present'
+              label=offer.locator('.holiday-price-label')
+              old=offer.locator('.holiday-old-price')
+              new=offer.locator('.price')
+              assert old.is_visible() and new.is_visible()
+              assert 'line-through' in old.evaluate('(e)=>getComputedStyle(e).textDecorationLine')
+              a,b,c=label.bounding_box(),old.bounding_box(),new.bounding_box()
+              assert a['y']+a['height']<=b['y']+1, (a,b,c)
+              assert abs(a['x']-b['x'])<3, (a,b,c)
+              assert b['x']+b['width']<=c['x'], (b,c)
+              print(json.dumps({'status':response.status,'text':offer.inner_text(),'label':a,'old':b,'new':c},ensure_ascii=False))
+              page.screenshot(path='dark-argon-verified.png')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dark-argon-verified
+          path: dark-argon-verified.png
