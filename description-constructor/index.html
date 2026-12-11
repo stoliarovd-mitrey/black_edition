@@ -5,9 +5,9 @@
 </style><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body><header><div><div class="brand">CAVIAR</div><div class="subtitle">CONTENT STUDIO / PRODUCT DESCRIPTIONS</div></div><div class="row"><span id="saved" class="subtitle">Локальный черновик</span><button id="settings">Google Диск · Настройки</button></div></header>
 <div class="shell"><aside><h2>Коллекция</h2><p class="muted" style="margin:4px 0 15px">Один документ, две языковые версии.</p><div class="field"><label for="collection">Название коллекции</label><input id="collection" placeholder="Название коллекции"></div><div class="field"><label for="docname">Название Google-таблицы</label><input id="docname" placeholder="Описания [коллекция]"></div><div class="section"><div class="row between"><h3>Модели</h3><button id="addModel">+ Модель</button></div><div id="models" class="stack" style="margin-top:12px"></div></div><div class="section"><div class="stack"><button id="exportJSON">Скачать черновик JSON</button><button id="importJSON">Загрузить черновик JSON</button><input type="file" id="file" accept=".json,application/json" hidden><button id="reset" class="danger">Новая коллекция</button></div><small>Черновик хранится только в этом браузере. Скачивайте резервную копию.</small></div></aside>
-<main><div class="row between"><div><h1>Конструктор описаний</h1><p class="muted">Сначала русский текст, затем английская версия.</p></div><div class="tabs"><button id="ru" class="active">RU</button><button id="en">EN</button></div></div><div id="editor"></div><div class="section"><div class="row between"><h2>Google Sheets</h2><span id="count" class="muted"></span></div><p class="muted" style="margin:8px 0">Выгрузка создаёт новый файл на вашем Google Диске: rus и eng, 14 основных столбцов, справочники тегов. Фото, цены и ссылки остаются пустыми.</p><div class="actions"><button id="previewBtn">Предпросмотр таблицы</button><button id="create" class="primary">Создать Google Sheets</button><button id="translate" class="gold">Перевести пустые EN и создать</button></div><small>Машинный перевод Google Sheets требует редакторской проверки; введённые вручную EN-тексты сохраняются. Каждый экспорт создаёт новый файл, предыдущие не изменяются.</small><div id="status" class="notice" role="status" aria-live="polite"></div><div id="result"></div><div id="preview" hidden class="preview"></div></div></main></div><footer>Внутренний инструмент Caviar · данные не записываются в GitHub</footer>
+<main><div class="row between"><div><h1>Конструктор описаний</h1><p class="muted">Сначала русский текст, затем английская версия.</p></div><div class="tabs"><button id="ru" class="active">RU</button><button id="en">EN</button></div></div><div id="editor"></div><div class="section"><div class="row between"><h2>Google Sheets</h2><span id="count" class="muted"></span></div><p class="muted" style="margin:8px 0">Выгрузка создаёт новый файл на вашем Google Диске: rus и eng, 14 основных столбцов, справочники тегов. Фото, цены и ссылки остаются пустыми.</p><div class="actions"><button id="previewBtn">Предпросмотр таблицы</button><button id="importSheet">Загрузить из Google Sheets</button><button id="create" class="primary">Создать Google Sheets</button><button id="translate" class="gold">Перевести пустые EN и создать</button></div><small>Машинный перевод Google Sheets требует редакторской проверки; введённые вручную EN-тексты сохраняются. Каждый экспорт создаёт новый файл, предыдущие не изменяются.</small><p class="muted" style="margin-top:10px">Для работы с ChatGPT: создай таблицу, передай ссылку и фото в чат, затем загрузи заполненную таблицу обратно в редактор. Импортирует тексты и теги, не цены и фотографии.</p><div id="status" class="notice" role="status" aria-live="polite"></div><div id="result"></div><div id="preview" hidden class="preview"></div></div></main></div><footer>Внутренний инструмент Caviar · данные не записываются в GitHub</footer>
 <dialog id="config"><div class="row between"><h2>Подключение Google Диска</h2><button id="closeConfig">Закрыть</button></div><p class="muted" style="margin:12px 0">Один раз укажите публичный OAuth Client ID веб-приложения. Не вставляйте секрет или access token.</p><label for="client">OAuth Client ID</label><input id="client" placeholder="…apps.googleusercontent.com" autocomplete="off"><div class="actions"><button class="primary" id="saveConfig">Сохранить настройки</button><button id="connect">Войти через Google</button></div><div id="configStatus" class="notice"></div><div class="section"><h3>Однократная настройка</h3><ol><li>В <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> выберите проект и включите Google Sheets API.</li><li>В Google Auth Platform настройте экран согласия. Если приложение в Testing, добавьте свой Google-аккаунт как тестового пользователя.</li><li>Создайте OAuth Client ID типа Web application. В Authorized JavaScript origins добавьте <code id="origin"></code> (без пути).</li><li>Скопируйте Client ID сюда и нажмите «Войти через Google».</li></ol><p class="muted">Разрешение drive.file даёт доступ только к файлам, созданным или открытым этим приложением. Токен находится только в памяти страницы; по истечении срока Google может снова предложить выбрать аккаунт.</p></div></dialog>
-<datalist id="categories"><option>Кастом iPhone 18 Pro/Pro Max</option><option>Кастом iPhone Duo</option><option>Samsung Z Fold 8 Ultra</option><option>Кастомные умные очки Ray-Ban</option></datalist>
+<dialog id="importDialog"><div class="row between"><h2>Загрузить описания из Google Sheets</h2><button id="closeImport">Закрыть</button></div><p class="muted" style="margin:12px 0">Используй таблицу с вкладками rus и eng, созданную этим конструктором. Текущий локальный черновик будет заменён только после успешной проверки таблицы.</p><label for="sheetUrl">Ссылка на Google Sheets</label><input id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…/edit"><div class="actions"><button id="loadSheet" class="primary">Загрузить тексты</button></div><div id="importStatus" class="notice" role="status"></div></dialog><datalist id="categories"><option>Кастом iPhone 18 Pro/Pro Max</option><option>Кастом iPhone Duo</option><option>Samsung Z Fold 8 Ultra</option><option>Кастомные умные очки Ray-Ban</option></datalist>
 <script>
 'use strict';
 const KEY='caviar-descriptions-v1', CLIENT='caviar-descriptions-client-v1';
@@ -63,8 +63,57 @@ for(const g of groups){if(g.end-g.start>1)for(const col of [0,1,2,3,4,8,9,13])re
 for(let i=0;i<3;i++)req.push({setDataValidation:{range:range(1,rows.length,10+i,11+i),rule:{condition:{type:'ONE_OF_LIST',values:[...new Set([...TAGS[i],...state.models.flatMap(m=>m.tags[i])])].map(x=>({userEnteredValue:x}))},strict:false,showCustomUi:true}}});
 return req}
 async function exportSheet(auto){if(busy)return;const missing=state.models.filter(m=>!m.name.trim()||!m.category.trim());if(!state.collection.trim()||missing.length){status('Заполните название коллекции, категорию и название каждой модели.',true);return}if(!state.models.some(m=>m.ru.trim()||m.blocks.some(b=>b.ruT.trim()))&&!confirm('Русские тексты пока пустые. Создать шаблон?'))return;
-setBusy(true);el('result').replaceChildren();let link='';try{status('Подключение Google…');await auth();const ru=makeRows('ru'),en=makeRows('en',auto),count=Math.max(100,ru.rows.length+15);status('Создаю новый документ…');const created=await api('','POST',{properties:{title:state.docname.trim()||'Описания '+state.collection.trim(),locale:'en_US',timeZone:'Europe/Moscow'},sheets:[{properties:{sheetId:0,title:'rus',gridProperties:{rowCount:count,columnCount:26,frozenRowCount:1,frozenColumnCount:4}}},{properties:{sheetId:1,title:'eng',gridProperties:{rowCount:count,columnCount:26,frozenRowCount:1,frozenColumnCount:4}}}]});link=created.spreadsheetUrl||'https://docs.google.com/spreadsheets/d/'+created.spreadsheetId+'/edit';const id=created.spreadsheetId;el('result').append(node('a',{href:link,target:'_blank',rel:'noopener',text:'Открыть созданный документ →'}));status('Заполняю две вкладки и оформляю таблицу…');await api('/'+id+':batchUpdate','POST',{requests:[...sheetRequests(0,ru),...sheetRequests(1,en)]});
+setBusy(true);el('result').replaceChildren();let link='';try{status('Подключение Google…');await auth();const ru=makeRows('ru'),en=makeRows('en',auto),count=Math.max(100,ru.rows.length+15);status('Создаю новый документ…');const created=await api('','POST',{properties:{title:state.docname.trim()||'Описания '+state.collection.trim(),locale:'en_US',timeZone:'Europe/Moscow'},sheets:[{properties:{sheetId:0,title:'rus',gridProperties:{rowCount:count,columnCount:26,frozenRowCount:1,frozenColumnCount:4}}},{properties:{sheetId:1,title:'eng',gridProperties:{rowCount:count,columnCount:26,frozenRowCount:1,frozenColumnCount:4}}}]});link=created.spreadsheetUrl||'https://docs.google.com/spreadsheets/d/'+created.spreadsheetId+'/edit';const id=created.spreadsheetId;try{localStorage.setItem('caviar-descriptions-last-sheet',link)}catch(e){}el('result').append(node('a',{href:link,target:'_blank',rel:'noopener',text:'Открыть созданный документ →'}));status('Заполняю две вкладки и оформляю таблицу…');await api('/'+id+':batchUpdate','POST',{requests:[...sheetRequests(0,ru),...sheetRequests(1,en)]});
 status(auto&&en.formulas.length?'Готово. Google Sheets рассчитывает '+en.formulas.length+' формул перевода на вкладке eng. Проверьте английские тексты и при необходимости замените формулы готовыми текстами.':'Готово. Документ создан на вашем Google Диске.');}catch(e){status(e.message+(link?'\nФайл уже создан; возможно, заполнение не завершено. Проверьте ссылку перед повторным экспортом.':''),true)}finally{setBusy(false)}}
+
+function parseSheetRows(rows){
+if(!Array.isArray(rows)||!rows.length||!HEAD.every((h,i)=>str(rows[0]?.[i]).trim()===h))throw Error('Структура столбцов не соответствует шаблону конструктора (A–N).');
+const models=[];let current=null;
+for(const row of rows.slice(1)){
+const r=Array.from({length:14},(_,i)=>str(row[i]));
+if(r[3].trim()){
+current={collection:r[1],category:r[2],name:r[3],description:r[4],production:r[13],tags:[[],[],[]],blocks:[]};
+models.push(current);
+}
+if(!current){if(r.slice(1,8).some(v=>v.trim()))throw Error('Есть данные до первой модели. Проверь столбец D.');continue}
+for(let i=0;i<3;i++)if(r[10+i].trim()&&!current.tags[i].includes(r[10+i]))current.tags[i].push(r[10+i]);
+if(r[5].trim()||r[6].trim()||r[7].trim()||r[3].trim())current.blocks.push({h:r[5],t:r[6],n:r[7]});
+}
+return models;
+}
+function sheetToDraft(ruRows,enRows,title){
+const r=parseSheetRows(ruRows),e=parseSheetRows(enRows);
+if(!r.length)throw Error('В таблице rus не найдено моделей.');
+if(e.length&&r.length!==e.length)throw Error('Количество моделей на rus и eng различается. Проверь порядок и названия строк.');
+if(r.length>100)throw Error('Максимум 100 моделей в одном черновике.');
+const collections=[...new Set(r.map(m=>m.collection).filter(Boolean))];if(collections.length>1)throw Error('В таблице несколько коллекций. Этот редактор открывает одну коллекцию за раз.');
+return normalize({collection:collections[0]||'',docname:title||'',models:r.map((m,i)=>{
+const other=e[i];if(other&&other.category&&m.category&&other.category!==m.category)throw Error('Категории моделей RU/EN не совпадают в позиции '+(i+1)+'. Проверь порядок.');
+const rb=m.blocks,eb=other?.blocks||[],n=Math.max(rb.length,eb.length,1);
+if(n>100)throw Error('Слишком много блоков в модели '+m.name);
+const blocks=Array.from({length:n},(_,j)=>{const a=rb[j]||{},b=eb[j]||{};return {ruH:a.h||'',ruT:a.t||'',enH:b.h||'',enT:b.t||'',n:a.n||b.n||''}});
+return {category:m.category,name:m.name,enName:other&&other.name!==m.name?other.name:'',ru:m.description,en:other?.description||'',production:m.production,tags:m.tags,blocks};
+})});
+}
+el('importSheet').onclick=()=>{try{el('sheetUrl').value=localStorage.getItem('caviar-descriptions-last-sheet')||''}catch(e){}el('importStatus').textContent='';el('importDialog').showModal()};
+el('closeImport').onclick=()=>el('importDialog').close();
+el('loadSheet').onclick=async()=>{
+if(busy)return;const v=el('sheetUrl').value.trim(),match=v.match(/\/spreadsheets\/d\/([A-Za-z0-9_-]+)/),id=match?match[1]:(/^[A-Za-z0-9_-]{20,}$/.test(v)?v:'');
+if(!id){el('importStatus').textContent='Вставь корректную ссылку на таблицу.';return}
+if(!confirm('Заменить текущий локальный черновик данными из таблицы? Сама таблица не изменится.'))return;
+el('loadSheet').disabled=true;setBusy(true);el('importStatus').textContent='Читаю таблицу…';
+try{
+if(!clientId){el('importDialog').close();await auth()}else await auth();
+const meta=await api('/'+id+'?fields=properties(title),sheets(properties(title,gridProperties(rowCount)) )'.replace(/ /g,''));
+const tabs=meta.sheets?.map(t=>t.properties)||[];
+if(!tabs.some(t=>t.title==='rus')||!tabs.some(t=>t.title==='eng'))throw Error('Нужны обе вкладки: rus и eng.');
+const get=async name=>{const size=Math.min(tabs.find(t=>t.title===name).gridProperties?.rowCount||1000,12000);return (await api('/'+id+'/values/'+encodeURIComponent(name+'!A1:N'+size)+'?valueRenderOption=FORMATTED_VALUE')).values||[]};
+const [ru,en]=await Promise.all([get('rus'),get('eng')]);const draft=sheetToDraft(ru,en,meta.properties?.title);
+state=draft;selected=state.models[0].id;lang='ru';save();render();try{localStorage.setItem('caviar-descriptions-last-sheet','https://docs.google.com/spreadsheets/d/'+id+'/edit')}catch(e){}
+el('importDialog').close();status('Загружено '+state.models.length+' моделей. Тексты можно редактировать; исходная таблица не изменена.');
+}catch(e){el('importStatus').textContent=e.message+(String(e.message).includes('permission')?' — проверь, что таблица создана через этот конструктор под тем же Google-аккаунтом.':'');status(e.message,true)}finally{el('loadSheet').disabled=false;setBusy(false)}
+};
+
 el('create').onclick=()=>exportSheet(false);el('translate').onclick=()=>exportSheet(true);
 render();
 </script></body></html>
