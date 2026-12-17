@@ -2,6 +2,7 @@
 import os,json,re,sys
 from datetime import date,datetime,timedelta,timezone
 from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from google.auth.transport.requests import AuthorizedSession
@@ -10,15 +11,15 @@ from sync_goals import api,client,publish,HEADERS,COUNTERS,clean
 from sync_metrika import YANDEX_API,ATTRIBUTION,domain_filter
 from constructor_diagnostics import PATHS,ALL_PATHS,source_group
 
-START="2026-11-27"
-END="2026-12-06"
+START="2026-12-01"
+END="2026-12-14"
 PROPS={"ru":"368821033","global":"474782469"}
 TZ={"ru":"Europe/Moscow","global":"America/Los_Angeles"}
 GOALS={"ru":{"form":"188138434","contact":"339228907","messenger":"188138428","phone":"188138431","whatsapp":"326494206","telegram":"326494245","max":"557445800","atelier":"226776349","design":"285650382","price":"226778551","bespoke":"497631961","ready_design":"497632328","constructor_visit":"681036331","constructor_open":"681036350","constructor_submit":"681036387","constructor_download":"681036454","conversion":"579631428"},
 "global":{"form":"226808507","messenger":"226808489","phone":"226808501","whatsapp":"284349655","telegram":"284349950","atelier":"226809994","design":"226809878","price":"309816602","constructor_visit":"681036546","constructor_open":"681036548","constructor_submit":"681036565","constructor_download":"681036568","conversion":"681036661"}}
 SEGMENTS={"site":None,"all":ALL_PATHS,**PATHS}
-DATA="Metrika_ConstructorPeriod"
-CHECK="Metrika_ConstructorPeriodChecks"
+DATA="Global_ConstructorDec"
+CHECK="Global_ConstructorDecChecks"
 HEADERS[DATA]=["market","system","segment","report","date","dimension","metricsJSON","status","fetchedAtUTC"]
 HEADERS[CHECK]=["market","system","segment","report","startDate","endDate","settledThrough","status","rows","note","fetchedAtUTC"]
 def j(x):return json.dumps(x,ensure_ascii=False,separators=(",",":"))
@@ -28,6 +29,7 @@ def ga(s,market,paths,report,end):
     field="pagePath"
     if report=="entry":
         field="landingPage";metrics=["sessions","engagedSessions","keyEvents"]
+    if report=="referrers":dims+=["pageReferrer"];metrics=["screenPageViews"]
     if report=="events":dims+=["eventName"];metrics=["eventCount","keyEvents"]
     if report=="sources":dims+=["sessionSourceMedium"];metrics=["sessions","engagedSessions"]
     if report=="devices":dims+=["deviceCategory"];metrics=["sessions","engagedSessions"]
@@ -44,6 +46,11 @@ def ga(s,market,paths,report,end):
         for r in page:
             d=[v.get("value","") for v in r["dimensionValues"]];day=d[0][:4]+"-"+d[0][4:6]+"-"+d[0][6:8]
             label=d[1] if len(d)>1 else ""
+            if report=="referrers":
+                try:
+                    u=urlsplit(label); p=u.path.rstrip("/")
+                    label=("landing" if p=="/constructor" else "home" if not p else "catalog" if p.startswith("/catalog") else "collection" if p.startswith("/collections") else "other_internal") if u.hostname in ("caviar.global","www.caviar.global") else ("empty" if not label else "external")
+                except ValueError:label="other"
             if report=="sources":label=source_group(label)
             if report=="events" and not re.fullmatch(r"[\w-]{1,80}",label):label="other_event"
             rows.append((day,clean(label,dims[-1]) if label else "",[float(v.get("value","0")) for v in r["metricValues"]]))
@@ -83,11 +90,11 @@ def main():
     creds=json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]);token=os.environ["YANDEX_METRIKA_TOKEN"]
     def google():return AuthorizedSession(service_account.Credentials.from_service_account_info(creds,scopes=["https://www.googleapis.com/auth/spreadsheets","https://www.googleapis.com/auth/analytics.readonly"]))
     tasks=[]
-    for market in PROPS:
+    for market in ("global",):
         for seg,paths in SEGMENTS.items():
-            for r in ["daily"]+([] if seg=="site" else ["entry","events","sources","devices","country"]):
+            for r in ["daily"]+([] if seg=="site" else ["entry","events","referrers"]):
                 tasks.append((market,"GA4",seg,paths,r))
-            for r in ["daily"]+["goals_"+str(i) for i in range((len(GOALS[market])+3)//4)]+([] if seg=="site" else ["sources","country","devices"]):
+            for r in ["daily"]+["goals_"+str(i) for i in range((len(GOALS[market])+3)//4)]:
                 tasks.append((market,"Metrika",seg,paths,r))
     def run(task):
         market,system,seg,paths,r=task
