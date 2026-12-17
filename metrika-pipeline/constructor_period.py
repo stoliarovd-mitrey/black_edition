@@ -11,15 +11,15 @@ from sync_goals import api,client,publish,HEADERS,COUNTERS,clean
 from sync_metrika import YANDEX_API,ATTRIBUTION,domain_filter
 from constructor_diagnostics import PATHS,ALL_PATHS,source_group
 
-START="2026-12-01"
-END="2026-12-14"
+START="2026-12-07"
+END="2026-12-16"
 PROPS={"ru":"368821033","global":"474782469"}
 TZ={"ru":"Europe/Moscow","global":"America/Los_Angeles"}
 GOALS={"ru":{"form":"188138434","contact":"339228907","messenger":"188138428","phone":"188138431","whatsapp":"326494206","telegram":"326494245","max":"557445800","atelier":"226776349","design":"285650382","price":"226778551","bespoke":"497631961","ready_design":"497632328","constructor_visit":"681036331","constructor_open":"681036350","constructor_submit":"681036387","constructor_download":"681036454","conversion":"579631428"},
 "global":{"form":"226808507","messenger":"226808489","phone":"226808501","whatsapp":"284349655","telegram":"284349950","atelier":"226809994","design":"226809878","price":"309816602","constructor_visit":"681036546","constructor_open":"681036548","constructor_submit":"681036565","constructor_download":"681036568","conversion":"681036661"}}
 SEGMENTS={"site":None,"all":ALL_PATHS,**PATHS}
-DATA="Global_ConstructorDec"
-CHECK="Global_ConstructorDecChecks"
+DATA="RU_ConstructorDec0716"
+CHECK="RU_ConstructorDec0716Checks"
 HEADERS[DATA]=["market","system","segment","report","date","dimension","metricsJSON","status","fetchedAtUTC"]
 HEADERS[CHECK]=["market","system","segment","report","startDate","endDate","settledThrough","status","rows","note","fetchedAtUTC"]
 def j(x):return json.dumps(x,ensure_ascii=False,separators=(",",":"))
@@ -49,7 +49,7 @@ def ga(s,market,paths,report,end):
             if report=="referrers":
                 try:
                     u=urlsplit(label); p=u.path.rstrip("/")
-                    label=("landing" if p=="/constructor" else "home" if not p else "catalog" if p.startswith("/catalog") else "collection" if p.startswith("/collections") else "other_internal") if u.hostname in ("caviar.global","www.caviar.global") else ("empty" if not label else "external")
+                    label=("landing" if p=="/constructor" else "home" if not p else "catalog" if p.startswith("/catalog") else "collection" if p.startswith("/collections") else "other_internal") if u.hostname in ("caviar-phones.ru","www.caviar-phones.ru","caviar-phone.ru","www.caviar-phone.ru") else ("empty" if not label else "external")
                 except ValueError:label="other"
             if report=="sources":label=source_group(label)
             if report=="events" and not re.fullmatch(r"[\w-]{1,80}",label):label="other_event"
@@ -90,7 +90,7 @@ def main():
     creds=json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]);token=os.environ["YANDEX_METRIKA_TOKEN"]
     def google():return AuthorizedSession(service_account.Credentials.from_service_account_info(creds,scopes=["https://www.googleapis.com/auth/spreadsheets","https://www.googleapis.com/auth/analytics.readonly"]))
     tasks=[]
-    for market in ("global",):
+    for market in ("ru",):
         for seg,paths in SEGMENTS.items():
             for r in ["daily"]+([] if seg=="site" else ["entry","events","referrers"]):
                 tasks.append((market,"GA4",seg,paths,r))
