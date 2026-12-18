@@ -1,0 +1,159 @@
+{
+  "title": "Новогодняя\nколлекция 2027",
+  "subtitle": "Четыре концепции новогодней модели iPhone для PR-запуска Caviar",
+  "collections": [
+    {
+      "name": "Метель (Blizzard)",
+      "headline": "Caviar создал метель из бриллиантов на iPhone",
+      "description": "Зимняя метель становится ювелирной композицией: свободно движущиеся бриллианты создают эффект снежного вихря при движении смартфона.",
+      "feature": "Подвижные бриллианты в прозрачной капсуле. Ювелирный принцип вдохновлён Happy Diamonds от Chopard.",
+      "options": [
+        {
+          "label": "Опция 1",
+          "images": [
+            "assets/blizzard-1.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 2",
+          "images": [
+            "assets/blizzard-2.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 3",
+          "images": [
+            "assets/blizzard-3.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 4",
+          "images": [
+            "assets/blizzard-4.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 5",
+          "images": [
+            "assets/blizzard-5.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 6",
+          "images": [
+            "assets/blizzard-6.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 7",
+          "images": [
+            "assets/blizzard-7.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 8",
+          "images": [
+            "assets/blizzard-8a.webp",
+            "assets/blizzard-8b.webp"
+          ],
+          "detail": "Два ракурса одной модели"
+        },
+        {
+          "label": "Опция 9",
+          "images": [
+            "assets/blizzard-9.webp"
+          ],
+          "detail": "Новый эскиз"
+        },
+        {
+          "label": "Опция 10",
+          "images": [
+            "assets/blizzard-10.webp"
+          ],
+          "detail": "Вариация опции 9"
+        }
+      ]
+    },
+    {
+      "name": "Happy 2027 (Счастливый 2027)",
+      "headline": "Caviar создал новогодний iPhone, на котором идёт снег из бриллиантов",
+      "description": "Ювелирная интерпретация новогоднего подарка: при наклоне смартфона подвижные камни напоминают падающий снег.",
+      "feature": "Подвижные бриллианты по принципу Happy Diamonds от Chopard.",
+      "options": [
+        {
+          "label": "Опция 1",
+          "images": [
+            "assets/happy-1.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 2",
+          "images": [
+            "assets/happy-2.jpg"
+          ],
+          "detail": ""
+        }
+      ],
+      "reference": {
+        "label": "Референс Chopard",
+        "images": [
+          "assets/chopard-reference.jpg"
+        ],
+        "detail": "Ювелирный принцип"
+      }
+    },
+    {
+      "name": "Щелкунчик (Nutcracker)",
+      "headline": "Caviar создал iPhone в честь балета «Щелкунчик», на котором идёт снег из бриллиантов",
+      "description": "В основу дизайна легла атмосфера рождественской сказки и знаменитого балета. Движение бриллиантов передаёт эффект снежного волшебства.",
+      "feature": "Подвижные бриллианты в прозрачной капсуле, вдохновлённые Happy Diamonds от Chopard.",
+      "options": [
+        {
+          "label": "Опция 1",
+          "images": [
+            "assets/nutcracker-1.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 2",
+          "images": [
+            "assets/nutcracker-2.jpg"
+          ],
+          "detail": ""
+        },
+        {
+          "label": "Опция 3",
+          "images": [
+            "assets/nutcracker-3.jpg"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "Щелкунчик — Безумная Версия",
+      "headline": "Caviar превратил iPhone в Щелкунчика с механической челюстью",
+      "description": "Необычная интерпретация новогоднего Щелкунчика: образ сказочного орехокола воплощён в корпусе iPhone. Подвижная нижняя челюсть превращает смартфон в кинетический арт-объект.",
+      "feature": "Механическая нижняя челюсть открывается и закрывается. Элемент носит исключительно декоративный характер и не предназначен для колки орехов.",
+      "options": [
+        {
+          "label": "Опция 1",
+          "images": [
+            "assets/nutcracker-mad-1.webp"
+          ],
+          "detail": "Механическая челюсть"
+        }
+      ]
+    }
+  ],
+  "editorVersion": 2
+}
