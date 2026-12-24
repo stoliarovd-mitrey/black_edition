@@ -188,7 +188,7 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
   color:#fffaf1;text-shadow:0 2px 14px #020814cd,0 1px 4px #0008;
   background:radial-gradient(ellipse 38% 32% at center,#020917ce,#04102185 48%,transparent),
     linear-gradient(#020b1814,#00091810 78%,#020d2259)}
-.intro h1{font-size:clamp(38px,4.15vw,104px);line-height:1.08;font-weight:330;letter-spacing:-.025em}
+.intro h1{font-size:clamp(43px,4.6vw,86px);line-height:1.03;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
 .intro p{font-weight:400;font-size:var(--tag-size);line-height:1.25;
   margin-top:var(--gap);letter-spacing:.045em;color:#ffe4b4}
 .hero-film.ready + .intro{opacity:var(--title,1)}
@@ -199,7 +199,6 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
  .hero{height:min(122vw,100svh)}
  .intro{background:radial-gradient(ellipse 70% 28% at center,#030b19dc,#02102185 55%,transparent),
     linear-gradient(#06142c50,transparent 25%,transparent 75%,#030e2366)}
- .intro h1{font-size:clamp(36px,10.8vw,70px)}
  .intro{--tag-size:clamp(17px,5.1vw,32px)}
 }
 
