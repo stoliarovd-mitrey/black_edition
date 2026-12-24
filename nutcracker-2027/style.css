@@ -62,7 +62,12 @@ p+p{margin-top:1em}
 .controls button:first-child{transform:rotate(180deg)}
 .controls span{font-size:14px;color:#bbbfcb;letter-spacing:.1em}
 .controls b{color:var(--gold)}
-.wish{background:linear-gradient(#06112466,#060f21a6),radial-gradient(ellipse 50% 115% at 50% 50%,#060d1ee6,#051124a8 52%,transparent),url(assets/gold.webp) center 47%/cover;text-align:center;padding:clamp(85px,10vw,190px) 6%}
+.wish{position:relative;isolation:isolate;overflow:hidden;background:#07152a;text-align:center;
+  text-shadow:0 2px 14px #02091499;padding:clamp(85px,10vw,190px) 6%}
+.wish-film,.wish::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wish-film{z-index:-2;object-fit:cover}
+.wish::before{content:'';z-index:-1;background:linear-gradient(#040f2280,transparent 25%,transparent 75%,#04102485),
+  radial-gradient(ellipse 47% 110% at center,#050e1eb0 7%,#04132b60 55%,transparent)}
 .wish p{max-width:600px;margin:0 auto;color:#fff7e7;font-size:clamp(18px,1.45vw,26px);text-wrap:balance}
 .wish p+p{margin-top:12px}
 .wish .ornament{margin-bottom:28px}
@@ -119,7 +124,9 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
  .info{min-height:175px;text-align:center;text-wrap:balance;margin-top:20px}
  .detail-actions{flex-direction:column;margin-top:18px}
  .model-link{min-width:220px}
- .wish{background-position:43% center;padding:78px 5%}
+ .wish{padding:78px 5%}
+ .wish-film{object-position:74% center}
+ .wish::before{background:linear-gradient(#05112450,#040e21ba 30%,#041026b5 78%,#06112263)}
  .purchase{grid-template-columns:100%;gap:22px;text-align:center;
    background:radial-gradient(ellipse 76% 42% at 50% 29%,#354862,transparent),#091425}
  .purchase .phone{height:min(87vw,390px)}

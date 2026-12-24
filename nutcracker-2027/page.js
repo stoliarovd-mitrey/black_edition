@@ -90,3 +90,20 @@ reduced.onchange=sync;
 new ResizeObserver(refreshFrame).observe(hero);
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(hero);
 sync();
+
+// Keep the second film idle until the greeting scrolls into view.
+const wishFilm=$('.wish-film');
+let wishVisible=false;
+function syncWish(){
+  if(!wishVisible || document.hidden || reduced.matches || navigator.connection?.saveData){
+    wishFilm.pause();
+    return;
+  }
+  wishFilm.play().catch(()=>{}); // The poster remains visible if autoplay is blocked.
+}
+new IntersectionObserver(([entry])=>{
+  wishVisible=entry.isIntersecting;
+  syncWish();
+}).observe(wishFilm);
+document.addEventListener('visibilitychange',syncWish);
+reduced.addEventListener('change',syncWish);
