@@ -67,9 +67,15 @@ function refreshFrame(){
   compose();follow();
 }
 film.muted=true;
-film.addEventListener('playing',()=>{film.parentElement.classList.add('ready');refreshFrame()});
+film.addEventListener('playing',()=>{
+  if(reduced.matches){showPoster();return}
+  if(film.paused)return;
+  film.parentElement.classList.add('ready');
+  refreshFrame();
+});
 film.addEventListener('seeked',compose);
 function showPoster(){
+  cancelAnimationFrame(frameId);
   film.pause();
   film.parentElement.classList.remove('ready');
 }
