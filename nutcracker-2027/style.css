@@ -40,7 +40,7 @@ figcaption{font-size:13px;color:#c6c8cc;margin-top:14px;text-align:center}
 .history .ornament:before,.history .ornament:after{width:38%}
 .text h2,.wish h2{margin:18px 0 28px}
 .text p,.wish p,dialog p{color:#e0e4ec;line-height:1.68;font-size:clamp(16px,1.23vw,22px);font-weight:390}
-p+p{margin-top:1em}
++p{margin-top:1em}
 .eyebrow svg{width:18px;height:18px}
 .design,.purchase{padding:clamp(55px,6vw,118px) 7%;background:radial-gradient(ellipse 52% 80% at 26% 54%,#243f60,transparent),#050e1d;overflow:hidden}
 .study{display:grid;place-items:center;width:46%;position:relative;isolation:isolate}
@@ -201,4 +201,12 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
     linear-gradient(#06142c50,transparent 25%,transparent 75%,#030e2366)}
  .intro h1{font-size:clamp(36px,10.8vw,70px)}
  .intro{--tag-size:clamp(17px,5.1vw,32px)}
+}
+
+/* Landscape: shift the title into the lower-left snow so it never covers the phone. */
+@media(min-aspect-ratio: 6/5){
+ .intro{align-content:end;justify-content:start;text-align:left;
+   padding:0 0 clamp(40px,8vw,120px) clamp(28px,6vw,110px);
+   background:radial-gradient(ellipse 46% 40% at 20% 78%,#020917ce,#04102185 55%,transparent),
+     linear-gradient(#020b1814,#00091810 78%,#020d2259)}
 }
