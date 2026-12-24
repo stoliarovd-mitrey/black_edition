@@ -28,8 +28,6 @@ $('.magnify').addEventListener('touchend',e=>{const delta=e.changedTouches[0].cl
 const film=$('#nutcracker-film'), hero=$('.hero'), intro=$('.intro');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const portrait=matchMedia('(max-aspect-ratio: 6/5)');
-const wide=matchMedia('(min-aspect-ratio: 19/10)');
-const canvas=$('.hero-film canvas'),ctx=canvas.getContext('2d',{alpha:false});
 let visible=true,frameId,previous=-1;
 const track=[[0,.395],[1,.446],[1.55,.45],[2.2,.407],[3,.365],[4.25,.275],[5,.265],[5.7,.28],[6.2,.335],[6.6,.40],[7.35,.49],[8,.50],[10.1,.50]];
 function fade(time,start,end){
@@ -54,8 +52,10 @@ function compose(){
     const width=film.clientWidth,extra=film.clientHeight*16/9-width;
     const pos=extra>0?x+(x-.5)*width/extra:.5;
     film.style.objectPosition=Math.min(1,Math.max(0,pos))*100+'% 50%';
-  }else film.style.removeProperty('object-position');
-  if(ctx && (portrait.matches||wide.matches))ctx.drawImage(film,0,0,canvas.width,canvas.height);
+  }else{
+    // Leave room for the raised sabre, then frame the phone as it enters.
+    film.style.objectPosition='50% '+(25+30*fade(t,1.55,3.2))+'%';
+  }
 }
 function follow(){
   if(film.paused||!visible||document.hidden)return;

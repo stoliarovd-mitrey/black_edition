@@ -125,15 +125,14 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
 
 /* The two-line title stays at the optical centre of the film. */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#061224;
-  display:grid;place-items:center;height:min(56.25vw,100svh)}
-.hero-film,.hero-film video,.film-fallback,.hero-film canvas{
+  display:grid;place-items:center;height:clamp(50vw,100svh,56.25vw)}
+.hero-film,.hero-film video,.film-fallback{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-film{z-index:-1}
-.hero-film video,.film-fallback{display:block;object-fit:cover;object-position:center}
+.hero-film video,.film-fallback{display:block;object-fit:cover;object-position:50% 55%}
 .hero-film video{opacity:0}
 .hero-film.ready video{opacity:1}
-.hero-film.ready .film-fallback,.hero-film canvas{display:none}
-.hero-film canvas{object-fit:cover;filter:blur(25px);transform:scale(1.18)}
+.hero-film.ready .film-fallback{display:none}
 .intro{--tag-size:clamp(18px,1.8vw,44px);--gap:clamp(8px,.85vw,24px);
   display:grid;place-content:center;text-align:center;width:100%;height:100%;
   color:#fffaf1;text-shadow:0 2px 14px #020814cd,0 1px 4px #0008;
@@ -147,17 +146,9 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
   transform:translateY(calc((var(--gap) + 1.25 * var(--tag-size)) * .5 * (1 - var(--line-two,0))))}
 .hero-film.ready + .intro p{opacity:var(--line-two,0)}
 @media(max-aspect-ratio: 6/5){
- .hero{height:min(144vw,100svh)}
- .hero-film.ready canvas{display:block}
- .hero-film video,.film-fallback{top:50%;transform:translateY(-50%);height:min(100%,122vw);
-   mask-image:linear-gradient(transparent,#000 8%,#000 91%,transparent)}
+ .hero{height:min(122vw,100svh)}
  .intro{background:radial-gradient(ellipse 70% 28% at center,#030b19dc,#02102185 55%,transparent),
     linear-gradient(#06142c50,transparent 25%,transparent 75%,#030e2366)}
  .intro h1{font-size:clamp(36px,10.8vw,70px)}
  .intro{--tag-size:clamp(17px,5.1vw,32px)}
-}
-@media(min-aspect-ratio: 19/10){
- .hero-film.ready canvas{display:block}
- .hero-film video,.film-fallback{object-fit:contain;
-   mask-image:linear-gradient(90deg,transparent calc(50% - 89svh),#000 calc(50% - 78svh),#000 calc(50% + 78svh),transparent calc(50% + 89svh))}
 }
