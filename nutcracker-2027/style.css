@@ -66,13 +66,22 @@ p+p{margin-top:1em}
 .wish p{max-width:600px;margin:0 auto;color:#fff7e7;font-size:clamp(18px,1.45vw,26px);text-wrap:balance}
 .wish p+p{margin-top:12px}
 .wish .ornament{margin-bottom:28px}
-.purchase{text-align:center;background:radial-gradient(ellipse 55% 100% at 50% 42%,#1e324c,transparent),#091425}
-.purchase .eyebrow{justify-content:center}
+.purchase{display:grid;grid-template-columns:minmax(0,560px) minmax(0,620px);gap:min(7vw,110px);
+  align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 40% 70% at 28% 50%,#354862,transparent),#091425}
+.purchase .phone{height:clamp(380px,38vw,560px);justify-self:center;transform:rotate(-6deg)}
 .purchase h2{font-size:min(6.3vw,110px);margin-bottom:12px}
 .purchase h3{font:400 clamp(20px,1.65vw,32px) Nunito}
-.purchase p{max-width:620px;margin:26px auto 32px;text-wrap:balance}
-.purchase-actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:540px;margin:auto}
+.purchase p{max-width:540px;margin:26px 0 32px;text-wrap:balance}
+.purchase-actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:540px}
 .purchase-actions .model-link{min-height:56px}
+@media(min-width:761px) and (max-width:1350px){
+ .purchase{grid-template-columns:40% 1fr;gap:6%}
+ .purchase-actions>*{padding-inline:12px;font-size:15px}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .purchase-actions{grid-template-columns:1fr;max-width:300px;gap:12px}
+}
 footer{border-top:1px solid var(--line);padding-block:25px;color:#c1c9d7;background:#050e1b}
 footer img{width:64px}
 dialog{padding:55px 40px 38px;background:#0a1b32;border:1px solid var(--line);color:#fff9ec;max-width:min(92vw,540px)}
@@ -111,8 +120,13 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
  .detail-actions{flex-direction:column;margin-top:18px}
  .model-link{min-width:220px}
  .wish{background-position:43% center;padding:78px 5%}
+ .purchase{grid-template-columns:100%;gap:22px;text-align:center;
+   background:radial-gradient(ellipse 76% 42% at 50% 29%,#354862,transparent),#091425}
+ .purchase .phone{height:min(87vw,390px)}
+ .purchase .eyebrow{justify-content:center}
  .purchase h2{font-size:clamp(46px,12vw,70px)}
  .purchase p{margin:20px auto 26px}
+ .purchase-actions{margin:auto}
  .purchase-actions .model-link{font-size:15px}
  footer{font-size:13px}footer img{width:52px}
  dialog{padding:42px 24px 26px}
