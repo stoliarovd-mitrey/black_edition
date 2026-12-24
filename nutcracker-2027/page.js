@@ -58,16 +58,25 @@ function frame(now){
   if(now-last>=33){time+=Math.min((now-last)/1000,.07);last=now;paint()}
   timer=requestAnimationFrame(frame);
 }
+const film=$('#nutcracker-film');
+film.muted=true;
+film.addEventListener('playing',()=>film.parentElement.classList.add('ready'));
+film.addEventListener('error',()=>film.parentElement.classList.remove('ready'));
 function sync(){
   cancelAnimationFrame(timer);
   motion.classList.toggle('off',paused);
-  motion.title=paused?'Включить снег':'Остановить снег';
+  motion.title=paused?'Воспроизвести видео и снег':'Приостановить видео и снег';
   motion.setAttribute('aria-label',motion.title);
-  if(!paused&&visible&&!document.hidden)timer=requestAnimationFrame(frame);
+  if(!paused&&visible&&!document.hidden){
+    timer=requestAnimationFrame(frame);
+    film.play().catch(error=>{
+      if(error.name==='NotAllowedError' && !paused){paused=true;sync()}
+    });
+  }else film.pause();
 }
 motion.onclick=()=>{paused=!paused;sync()};
 document.addEventListener('visibilitychange',sync);
 reduced.onchange=()=>{paused=reduced.matches;sync()};
 new ResizeObserver(size).observe(canvas);
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(film);
 size();sync();

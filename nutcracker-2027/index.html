@@ -9,17 +9,17 @@
 <meta name="description" content="Всё лучшее впереди. Новогодний iPhone 18 Pro Max «Щелкунчик» от Caviar по мотивам сказки Гофмана и балета Чайковского.">
 <meta property="og:image" content="https://stoliarovd-mitrey.github.io/black_edition/nutcracker-2027/assets/caviar.webp">
 <link rel="icon" href="assets/logo.svg">
-<link rel="preload" href="assets/cormorant.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/NunitoSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/forest.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<script defer src="page.js"></script>
+<script defer src="page.js?v=hero-1"></script>
 <style>
 .hero-film{width:100%;aspect-ratio:16/9;overflow:hidden;pointer-events:none;position:relative;background:#071327;box-shadow:0 20px 70px #0005}
 .hero-film:before{display:none}
 .hero-film video{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;opacity:0;transition:opacity .5s}
 .hero-film .film-fallback{height:100%;width:auto;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:auto}
-.hero-film.ready video{opacity:1}.hero-film.ready .film-fallback{visibility:hidden}
-@media(min-width:761px){.cover{grid-template-columns:43% 57%;padding-inline:4% 3%;gap:0}.hero h1{font-size:min(6.6vw,130px)}}
+.hero-film.ready video{opacity:1;z-index:1}
+@media(min-width:761px){.cover{grid-template-columns:40% 57%;padding-inline:4% 3%;gap:3%}.hero h1{font-size:min(6.25vw,119px)}}
 @media(max-width:760px){.hero-film{width:94%;margin:24px auto;flex-shrink:0}.hero{min-height:600px}.cover{padding-bottom:50px}}
 </style>
 </head>
@@ -51,14 +51,14 @@
       <a class="btn" href="#details">Рассмотреть модель <svg aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
     <div class="present hero-film">
-      <video id="nutcracker-film" muted playsinline loop preload="metadata" aria-label="Щелкунчик скачет по зимнему лесу и становится частью дизайна iPhone" poster="assets/forest.webp">
-        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_2wifGxYSnr67bMinTS1AHmL1f8V/hf_20261224_081714_67e57e9c-3e23-4bc0-8138-f0ead788d21d.mp4" type="video/mp4">
+      <video id="nutcracker-film" muted playsinline loop preload="metadata" aria-label="Щелкунчик скачет по зимнему лесу и становится частью дизайна iPhone" poster="assets/hero-poster.webp">
+        <source src="assets/hero.mp4?v=494246c" type="video/mp4">
       </video>
-      <img class="film-fallback" src="assets/caviar.webp" alt="iPhone 18 Pro Max Caviar Щелкунчик">
+      <img class="film-fallback" fetchpriority="high" src="assets/hero-poster.webp" alt="iPhone 18 Pro Max Caviar Щелкунчик">
     </div>
   </div>
   <a class="scroll" href="#story" aria-label="Читать историю"><svg viewBox="0 0 32 18" aria-hidden="true"><path d="M1 1l15 14L31 1" stroke="currentColor" fill="none"/></svg></a>
-  <button class="motion" aria-label="Остановить снег" title="Остановить снег"><span></span></button>
+  <button class="motion" aria-label="Приостановить видео и снег" title="Приостановить видео и снег"><span></span></button>
 </section>
 <section class="history" id="story" aria-label="История Щелкунчика">
   <article class="row">
@@ -145,18 +145,4 @@
 <p><a href="https://commons.wikimedia.org/wiki/File:Wintry_forest_on_north_side_of_Lommoltunturi_in_Pallas-Yllästunturi_National_Park,_Lapland,_Finland,_2019_January.jpg">Зимний лес в Лапландии</a> © Ximonic (Simo Räsänen). Снимок и его адаптация доступны по лицензии <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Для фона изменены размер, формат, тон и кадрирование.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Christmas_decorations_golden.jpg">Ёлочные украшения</a>, TorbeyCharbel, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
 </dialog>
-<script>
-window.addEventListener('DOMContentLoaded',()=>{
- const v=document.getElementById('nutcracker-film'),box=v.parentElement,button=document.querySelector('.motion'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let visible=true;
- function sync(){if(!button.classList.contains('off')&&!document.hidden&&visible){v.play().catch(()=>{});}else v.pause();}
- v.addEventListener('playing',()=>box.classList.add('ready'));
- v.addEventListener('error',()=>box.classList.remove('ready'));
- button.addEventListener('click',()=>queueMicrotask(sync));
- document.addEventListener('visibilitychange',sync);
- reduce.addEventListener('change',()=>queueMicrotask(sync));
- new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync()}).observe(box);
- if(!reduce.matches)sync();
-});
-</script>
 </body></html>
