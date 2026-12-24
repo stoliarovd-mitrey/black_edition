@@ -11,8 +11,8 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/NunitoSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/hero-poster.webp" as="image">
-<link rel="stylesheet" href="style.css?v=winter27">
-<script defer src="page.js?v=winter27"></script>
+<link rel="stylesheet" href="style.css?v=replay27">
+<script defer src="page.js?v=replay27"></script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -24,15 +24,21 @@
 <main>
 <section class="hero" id="top" aria-labelledby="film-title">
     <div class="hero-film">
-      <video id="nutcracker-film" muted playsinline loop preload="auto" aria-label="Щелкунчик скачет по зимнему лесу и становится частью дизайна iPhone" poster="assets/hero-poster.webp">
+      <video id="nutcracker-film" muted playsinline preload="auto" aria-label="Щелкунчик скачет по зимнему лесу и становится частью дизайна iPhone" poster="assets/hero-poster.webp">
         <source src="assets/hero.mp4?v=494246c" type="video/mp4">
       </video>
       <img class="film-fallback" fetchpriority="high" src="assets/hero-poster.webp" alt="iPhone 18 Pro Max Caviar Щелкунчик">
+      <div class="hero-snow" aria-hidden="true"></div>
     </div>
   <div class="intro">
     <h1 id="film-title">Щелкунчик</h1>
     <p>Воплощённая сказка</p>
   </div>
+  <button class="replay" type="button" aria-label="Повторить видео" title="Повторить видео" aria-controls="nutcracker-film" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3.5 10a8.6 8.6 0 1 1 1.3 7M3.5 4.5V10H9"/>
+    </svg>
+  </button>
 </section>
 <section class="history" id="story" aria-label="История Щелкунчика">
   <article class="row">

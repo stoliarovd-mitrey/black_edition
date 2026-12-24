@@ -160,6 +160,29 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
 .hero-film video{opacity:0}
 .hero-film.ready video{opacity:1}
 .hero-film.ready .film-fallback{display:none}
+.replay{--inset:clamp(16px,2.3vw,42px);position:absolute;right:var(--inset);
+  bottom:calc(var(--inset) + max(0px,100% - 100svh));border:1px solid #f3dbabab;
+  border-radius:50%;width:clamp(46px,3.5vw,56px);aspect-ratio:1;
+  background:#051224b8;color:#ffe5b3;box-shadow:0 3px 14px #03102330}
+.replay:not([hidden]){display:grid;place-items:center}
+.replay svg{width:48%;height:48%}
+.replay:hover,.replay:focus-visible{background:#06142aeb;border-color:var(--gold)}
+.hero-snow{position:absolute;inset:0;display:none;pointer-events:none;container-type:size;
+  mask-image:radial-gradient(ellipse 35% 30%,#0003,black)}
+@media(prefers-reduced-motion:no-preference){
+ .hero.still .hero-snow{display:block;animation:snow-in .85s ease-out both}
+ .hero-snow i{position:absolute;top:-12px;border-radius:50%;aspect-ratio:1;
+   background:radial-gradient(circle,#fff 10%,#edf6ffcc 32%,transparent 71%);
+   animation:snowfall linear infinite paused}
+ .hero.snowing .hero-snow i{animation-play-state:running}
+}
+@keyframes snow-in{from{opacity:0}to{opacity:1}}
+@keyframes snowfall{
+ 0%{transform:translate(0,0)}
+ 32%{transform:translate(var(--drift),32cqh)}
+ 68%{transform:translate(calc(var(--drift) * .25),68cqh)}
+ 100%{transform:translate(calc(var(--drift) * 1.35),calc(100cqh + 24px))}
+}
 .intro{--tag-size:clamp(18px,1.8vw,44px);--gap:clamp(8px,.85vw,24px);
   display:grid;place-content:center;text-align:center;width:100%;height:100%;
   color:#fffaf1;text-shadow:0 2px 14px #020814cd,0 1px 4px #0008;

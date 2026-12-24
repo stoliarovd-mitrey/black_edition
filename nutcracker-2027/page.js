@@ -24,11 +24,12 @@ let start;
 $('.magnify').addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
 $('.magnify').addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>32)select(selected+(delta<0?1:-1))},{passive:true});
 
-// Time the titles to the footage, including after seeking or looping.
+// Play the hero once per visit. Only an explicit replay leaves the final still.
 const film=$('#nutcracker-film'), hero=$('.hero'), intro=$('.intro');
+const replay=$('.replay'), snow=$('.hero-snow');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const portrait=matchMedia('(max-aspect-ratio: 6/5)');
-let visible=true,frameId,previous=-1;
+let visible=false,still=reduced.matches,frameId,previous=-1;
 const track=[[0,.395],[1,.446],[1.55,.45],[2.2,.407],[3,.365],[4.25,.275],[5,.265],[5.7,.28],[6.2,.335],[6.6,.40],[7.35,.49],[8,.50],[10.1,.50]];
 function fade(time,start,end){
   const x=Math.min(1,Math.max(0,(time-start)/(end-start)));
@@ -39,7 +40,7 @@ function compose(){
   const t=film.currentTime;
   // Leave the jump unobstructed, then reveal the tagline as the glow subsides.
   const title=1-fade(t,5.15,5.9)+fade(t,7.72,8.36);
-  const tagline=fade(t,7.94,8.68)*(1-fade(t,9.62,10));
+  const tagline=fade(t,7.94,8.68);
   intro.style.setProperty('--title',title);
   intro.style.setProperty('--line-two',tagline);
   let x=.50;
@@ -66,30 +67,68 @@ function refreshFrame(){
   cancelAnimationFrame(frameId);
   compose();follow();
 }
+function populateSnow(){
+  const count=Math.round(Math.min(160,Math.max(36,hero.clientWidth*hero.clientHeight/10500)));
+  if(count===snow.childElementCount)return;
+  const flakes=document.createDocumentFragment();
+  for(let i=0;i<count;i++){
+    const flake=document.createElement('i');
+    const depth=Math.random()**2;
+    flake.style.left=Math.random()*100+'%';
+    flake.style.width=3+depth*7+'px';
+    flake.style.opacity=.4+Math.random()*.52;
+    flake.style.setProperty('--drift',(Math.random()-.4)*54+'px');
+    flake.style.animationDuration=hero.clientHeight/(31+depth*55)+'s';
+    flake.style.animationDelay=-Math.random()*30+'s';
+    flakes.append(flake);
+  }
+  snow.replaceChildren(flakes);
+}
+function showStill(){
+  still=true;
+  cancelAnimationFrame(frameId);
+  film.pause();
+  film.parentElement.classList.remove('ready');
+  hero.classList.add('still');
+  replay.hidden=false;
+  const label=film.ended?'Повторить видео':'Воспроизвести видео';
+  replay.title=label;
+  replay.setAttribute('aria-label',label);
+  if(!reduced.matches)populateSnow();
+  sync();
+}
+function sync(){
+  const active=visible&&!document.hidden;
+  hero.classList.toggle('snowing',still&&active&&!reduced.matches);
+  if(still||!active){film.pause();return}
+  if(film.ended){showStill();return}
+  film.play().catch(error=>{if(error.name!=='AbortError')showStill()});
+}
 film.muted=true;
 film.addEventListener('playing',()=>{
-  if(reduced.matches){showPoster();return}
-  if(film.paused)return;
+  if(still||film.paused)return;
   film.parentElement.classList.add('ready');
   refreshFrame();
 });
 film.addEventListener('seeked',compose);
-function showPoster(){
-  cancelAnimationFrame(frameId);
-  film.pause();
-  film.parentElement.classList.remove('ready');
-}
-function sync(){
-  if(reduced.matches){showPoster();return}
-  if(!visible||document.hidden){film.pause();return}
-  film.play().catch(error=>{if(error.name!=='AbortError')showPoster()});
-}
-film.addEventListener('error',showPoster);
+film.addEventListener('ended',showStill);
+film.addEventListener('error',showStill);
+replay.addEventListener('click',()=>{
+  still=false;
+  replay.hidden=true;
+  hero.classList.remove('still','snowing');
+  if(film.error)film.load();
+  film.currentTime=0;
+  sync();
+});
 document.addEventListener('visibilitychange',sync);
-reduced.onchange=sync;
-new ResizeObserver(refreshFrame).observe(hero);
+reduced.addEventListener('change',showStill);
+new ResizeObserver(()=>{
+  if(!still)refreshFrame();
+  else if(!reduced.matches)populateSnow();
+}).observe(hero);
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(hero);
-sync();
+if(still)showStill();
 
 // Keep the second film idle until the greeting scrolls into view.
 const wishFilm=$('.wish-film');
