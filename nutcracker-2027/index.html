@@ -13,6 +13,15 @@
 <link rel="preload" href="assets/forest.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <script defer src="page.js"></script>
+<style>
+.hero-film{width:100%;aspect-ratio:16/9;overflow:hidden;pointer-events:none;position:relative;background:#071327;box-shadow:0 20px 70px #0005}
+.hero-film:before{display:none}
+.hero-film video{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.hero-film .film-fallback{height:100%;width:auto;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:auto}
+.hero-film.ready video{opacity:1}.hero-film.ready .film-fallback{visibility:hidden}
+@media(min-width:761px){.cover{grid-template-columns:43% 57%;padding-inline:4% 3%;gap:0}.hero h1{font-size:min(6.6vw,130px)}}
+@media(max-width:760px){.hero-film{width:94%;margin:24px auto;flex-shrink:0}.hero{min-height:600px}.cover{padding-bottom:50px}}
+</style>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -41,17 +50,11 @@
       <p>Всё лучшее впереди</p>
       <a class="btn" href="#details">Рассмотреть модель <svg aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
-    <div class="present">
-      <svg class="dial" viewBox="0 0 600 600" aria-hidden="true">
-        <g stroke="currentColor" fill="none" stroke-width=".8">
-          <circle cx="300" cy="300" r="248" opacity=".63"/><circle cx="300" cy="300" r="256" opacity=".53" stroke-dasharray="1 5"/>
-          <circle cx="300" cy="300" r="223" opacity=".26"/>
-        </g>
-        <use href="#star" x="32" y="280" width="40" height="40"/><use href="#star" x="524" y="276" width="48" height="48"/>
-        <use href="#star" x="102" y="102" width="45" height="45"/><use href="#star" x="464" y="464" width="23" height="23"/>
-        <use href="#star" x="461" y="110" width="28" height="28"/><use href="#star" x="113" y="464" width="24" height="24"/>
-      </svg>
-      <div class="phone"><img src="assets/caviar.webp" width="416" height="672" fetchpriority="high" alt="iPhone 18 Pro Max Caviar с фигурой Щелкунчика в красном мундире верхом на белом коне"></div>
+    <div class="present hero-film">
+      <video id="nutcracker-film" muted playsinline loop preload="metadata" aria-label="Щелкунчик скачет по зимнему лесу и становится частью дизайна iPhone" poster="assets/forest.webp">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_2wifGxYSnr67bMinTS1AHmL1f8V/hf_20261224_081714_67e57e9c-3e23-4bc0-8138-f0ead788d21d.mp4" type="video/mp4">
+      </video>
+      <img class="film-fallback" src="assets/caviar.webp" alt="iPhone 18 Pro Max Caviar Щелкунчик">
     </div>
   </div>
   <a class="scroll" href="#story" aria-label="Читать историю"><svg viewBox="0 0 32 18" aria-hidden="true"><path d="M1 1l15 14L31 1" stroke="currentColor" fill="none"/></svg></a>
@@ -142,4 +145,18 @@
 <p><a href="https://commons.wikimedia.org/wiki/File:Wintry_forest_on_north_side_of_Lommoltunturi_in_Pallas-Yllästunturi_National_Park,_Lapland,_Finland,_2019_January.jpg">Зимний лес в Лапландии</a> © Ximonic (Simo Räsänen). Снимок и его адаптация доступны по лицензии <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Для фона изменены размер, формат, тон и кадрирование.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Christmas_decorations_golden.jpg">Ёлочные украшения</a>, TorbeyCharbel, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
 </dialog>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const v=document.getElementById('nutcracker-film'),box=v.parentElement,button=document.querySelector('.motion'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=true;
+ function sync(){if(!button.classList.contains('off')&&!document.hidden&&visible){v.play().catch(()=>{});}else v.pause();}
+ v.addEventListener('playing',()=>box.classList.add('ready'));
+ v.addEventListener('error',()=>box.classList.remove('ready'));
+ button.addEventListener('click',()=>queueMicrotask(sync));
+ document.addEventListener('visibilitychange',sync);
+ reduce.addEventListener('change',()=>queueMicrotask(sync));
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync()}).observe(box);
+ if(!reduce.matches)sync();
+});
+</script>
 </body></html>
