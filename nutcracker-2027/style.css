@@ -14,7 +14,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #f7dc9e;outline-offset:5p
 svg{display:block;width:26px;height:17px}
 .defs{position:absolute;left:0;top:0;height:0;width:0}
 footer{display:flex;align-items:center;justify-content:space-between;padding:0 6%;font-size:15px}
-footer a:hover,footer button:hover,.tel:hover{color:var(--gold)}
+footer a:hover,footer button:hover{color:var(--gold)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:24px;line-height:1.25;font-weight:600}
 .controls button:hover{background:#fee7b420;border-color:var(--gold)}
 .eyebrow{font-size:clamp(11px,.96vw,17px);text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-weight:650;display:flex;align-items:center;gap:13px}
@@ -52,6 +52,11 @@ p+p{margin-top:1em}
 .magnify img{position:absolute;width:205%;max-width:none;top:50%;left:50%;transform:translate(-46%,-54%);transition:transform .7s ease;filter:brightness(1.12)}
 .info{min-height:182px;margin-top:26px;max-width:510px}
 .info p{margin-top:12px}
+.detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px 36px;max-width:510px;margin-top:14px}
+.model-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;
+  color:var(--gold);border:1px solid #efcf9499;font-size:16px;font-weight:600;line-height:1.25}
+.model-link[aria-disabled=true]{cursor:default}
+.model-link[href]:hover{background:#fee7b420;border-color:var(--gold)}
 .controls{display:flex;align-items:center;gap:24px;color:var(--gold)}
 .controls button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line)}
 .controls button:first-child{transform:rotate(180deg)}
@@ -61,12 +66,13 @@ p+p{margin-top:1em}
 .wish p{max-width:600px;margin:0 auto;color:#fff7e7;font-size:clamp(18px,1.45vw,26px);text-wrap:balance}
 .wish p+p{margin-top:12px}
 .wish .ornament{margin-bottom:28px}
-.purchase{background:radial-gradient(ellipse 40% 70% at 27% 52%,#354862,transparent),#091425}
-.purchase .phone{height:min(38vw,560px);margin:auto;transform:rotate(-6deg)}
+.purchase{text-align:center;background:radial-gradient(ellipse 55% 100% at 50% 42%,#1e324c,transparent),#091425}
+.purchase .eyebrow{justify-content:center}
 .purchase h2{font-size:min(6.3vw,110px);margin-bottom:12px}
 .purchase h3{font:400 clamp(20px,1.65vw,32px) Nunito}
-.purchase p{max-width:475px;margin:26px 0}
-.tel{display:block;margin-top:20px;width:max-content}
+.purchase p{max-width:620px;margin:26px auto 32px;text-wrap:balance}
+.purchase-actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:540px;margin:auto}
+.purchase-actions .model-link{min-height:56px}
 footer{border-top:1px solid var(--line);padding-block:25px;color:#c1c9d7;background:#050e1b}
 footer img{width:64px}
 dialog{padding:55px 40px 38px;background:#0a1b32;border:1px solid var(--line);color:#fff9ec;max-width:min(92vw,540px)}
@@ -102,21 +108,21 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
  .design h2{order:-1}
  .design .magnify{margin-top:20px;height:125px;width:100%}
  .info{min-height:175px;text-align:center;text-wrap:balance;margin-top:20px}
- .controls{margin-top:12px}
+ .detail-actions{flex-direction:column;margin-top:18px}
+ .model-link{min-width:220px}
  .wish{background-position:43% center;padding:78px 5%}
- .purchase .phone{height:min(88vw,440px)}
  .purchase h2{font-size:clamp(46px,12vw,70px)}
- .purchase .text{text-align:center}.purchase .eyebrow{justify-content:center}
- .purchase p{margin:20px auto}
- .tel{margin:20px auto 0}
+ .purchase p{margin:20px auto 26px}
+ .purchase-actions .model-link{font-size:15px}
  footer{font-size:13px}footer img{width:52px}
  dialog{padding:42px 24px 26px}
  .btn{padding-inline:17px;gap:15px;font-size:15px}
 }
+@media(max-width:580px){.purchase-actions{grid-template-columns:1fr;max-width:320px;gap:12px}}
 @media(max-width:390px){.info{min-height:202px}.eyebrow{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .magnify img{width:254%;transform:translate(-46%,-54%)}
-@media(max-width:760px){.info{min-height:155px}.controls{margin-top:18px}}
+@media(max-width:760px){.info{min-height:155px}}
 @media(max-width:360px){.info{min-height:174px}}
 
 .wish .eyebrow{justify-content:center}

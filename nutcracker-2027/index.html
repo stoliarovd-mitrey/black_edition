@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/NunitoSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/hero-poster.webp" as="image">
-<link rel="stylesheet" href="style.css?v=fullwidth1">
+<link rel="stylesheet" href="style.css?v=model1">
 <script defer src="page.js?v=fullwidth1"></script>
 </head>
 <body>
@@ -76,7 +76,11 @@
         <div hidden><h3>Еловые ветви</h3><p>Ветви с алыми ягодами обрамляют камеры. Под этой миниатюрной ёлкой, как в доме Мари, оживают игрушки.</p></div>
         <div hidden><h3>Звёздное небо</h3><p>Тонкие лучи пересекают тёмное поле корпуса. Каждая звезда напоминает о желании, загаданном в полночь.</p></div>
       </div>
-      <div class="controls"><button aria-label="Предыдущая деталь"><svg><use href="#arr"/></svg></button><span><b>01</b> &nbsp; / &nbsp; 04</span><button aria-label="Следующая деталь"><svg><use href="#arr"/></svg></button></div>
+      <div class="detail-actions">
+        <div class="controls"><button aria-label="Предыдущая деталь"><svg><use href="#arr"/></svg></button><span><b>01</b> &nbsp; / &nbsp; 04</span><button aria-label="Следующая деталь"><svg><use href="#arr"/></svg></button></div>
+        <!-- После публикации модели оставить class и добавить href вместо атрибутов заглушки. -->
+        <a class="model-link" role="link" aria-disabled="true" title="Страница модели появится позже">Подробнее о модели</a>
+      </div>
     </div>
   </div>
 </section>
@@ -88,15 +92,14 @@
   <p>Подарите это предчувствие чуда тому, с&nbsp;кем хочется встретить наступающий год.</p>
 </section>
 <section id="order" class="purchase">
-  <div class="inside">
-    <div class="phone"><img src="assets/caviar.webp" width="416" height="672" alt="Новогодняя модель Caviar «Щелкунчик»"></div>
-    <div class="text">
-      <div class="eyebrow">Caviar</div>
-      <h2>Щелкунчик</h2>
-      <h3>iPhone 18 Pro Max</h3>
-      <p>Персональный менеджер Caviar уточнит стоимость и&nbsp;сроки доставки, поможет оформить заказ.</p>
-      <button class="btn" id="open">Связаться с менеджером <svg aria-hidden="true"><use href="#arr"/></svg></button>
-      <a class="tel" href="tel:+79101040490">+7 (910) 104-04-90</a>
+  <div class="text">
+    <div class="eyebrow">Caviar</div>
+    <h2>Щелкунчик</h2>
+    <h3>iPhone 18 Pro Max</h3>
+    <p>Персональный менеджер Caviar уточнит стоимость и&nbsp;сроки доставки, поможет оформить заказ.</p>
+    <div class="purchase-actions">
+      <button class="btn" id="open">Связаться с менеджером</button>
+      <a class="model-link" role="link" aria-disabled="true" title="Страница модели появится позже">Подробнее о модели</a>
     </div>
   </div>
 </section>
