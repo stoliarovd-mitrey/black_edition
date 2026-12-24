@@ -1,7 +1,6 @@
 @font-face{font-family:Nunito;src:url(assets/NunitoSans.ttf);font-weight:200 1000;font-display:swap}
-@font-face{font-family:Cormorant;src:url(assets/cormorant.woff);font-weight:500;font-display:swap}
 *{box-sizing:border-box}
-:root{--gold:#efcf94;--ivory:#fff9ec;--deep:#061123;--line:#e8d4a649;--serif:Cormorant,Georgia,serif}
+:root{--gold:#efcf94;--ivory:#fff9ec;--deep:#061123;--line:#e8d4a649;--serif:Nunito,Arial,sans-serif}
 html{scroll-behavior:smooth}
 body{background:var(--deep);color:var(--ivory);margin:0;font:400 17px/1.6 Nunito,Arial,sans-serif}
 h1,h2,h3,p,figure{margin:0}
