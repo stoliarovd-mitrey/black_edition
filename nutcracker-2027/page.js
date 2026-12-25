@@ -6,15 +6,14 @@ $$('dialog').forEach(d=>{
   d.querySelector('button').onclick=()=>d.close();
   d.onclick=e=>{if(e.target===d&&!d.matches(':hover'))d.close()};
 });
-const points=[[46,54],[61,63],[55,23],[59,40]];
+const details=$$('.magnify img');
 let selected=0;
 const dots=$$('[data-part]');
 function select(i){
   selected=(i+4)%4;
   dots.forEach((d,k)=>d.setAttribute('aria-pressed',selected===k));
   $$('.info>div').forEach((p,k)=>p.hidden=selected!==k);
-  const [x,y]=points[selected];
-  $('.magnify img').style.transform='translate(-'+x+'%,-'+y+'%)';
+  details.forEach((image,k)=>image.classList.toggle('active',selected===k));
   $('.controls b').textContent='0'+(selected+1);
 }
 dots.forEach((b,i)=>b.onclick=()=>select(i));

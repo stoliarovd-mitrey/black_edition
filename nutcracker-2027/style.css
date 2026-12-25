@@ -25,8 +25,8 @@ footer a:hover,footer button:hover{color:var(--gold)}
 .btn{min-height:56px;padding:14px 28px;background:linear-gradient(115deg,#f8e2b5,#deb677);font-size:16px;color:#121b2a;text-shadow:none}
 .btn:hover{background:#ffecc2;box-shadow:0 3px 30px #ffd88e38}
 .study:before{content:'';position:absolute;inset:-20%;background:radial-gradient(ellipse closest-side,#d7edff99,#598bc638 66%,transparent);z-index:-1}
-.phone{position:relative;aspect-ratio:416/672;height:min(77svh,47vw,810px);filter:drop-shadow(14px 24px 21px #01061190)}
-.phone img{height:100%;width:auto;clip-path:url(#silhouette);filter:saturate(1.18) contrast(1.07) brightness(1.13)}
+.study .phone{position:relative;aspect-ratio:696/1548;filter:drop-shadow(12px 24px 20px #01061180)}
+.study .phone img{width:100%;height:100%}
 .history{padding:clamp(60px,7vw,144px) 7%;background:radial-gradient(ellipse at 6% 19%,#1c3247,transparent 40%),radial-gradient(ellipse at 92% 85%,#22364b,transparent 42%),#061020}
 .row,.inside{display:flex;align-items:center;justify-content:space-between;gap:7%;max-width:1340px;margin:auto}
 .row figure,.row .text,.inside .text{width:46.5%}
@@ -44,12 +44,14 @@ figcaption{font-size:13px;color:#c6c8cc;margin-top:14px;text-align:center}
 .eyebrow svg{width:18px;height:18px}
 .design,.purchase{padding:clamp(55px,6vw,118px) 7%;background:radial-gradient(ellipse 52% 80% at 26% 54%,#243f60,transparent),#050e1d;overflow:hidden}
 .study{display:grid;place-items:center;width:46%;position:relative;isolation:isolate}
-.study .phone{height:min(47vw,675px)}
+.study .phone{height:min(44vw,645px)}
 .study .phone button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;height:44px;width:44px;display:grid;place-items:center}
 .study button:before{content:'';width:12px;height:12px;background:#ffedc7;box-shadow:0 0 0 5px #0005,0 0 0 6px #fff9;border-radius:50%}
 .study button[aria-pressed=true]:before,.study button:hover:before{background:white;box-shadow:0 0 0 8px #cc934e9e,0 0 0 9px #ffedc7,0 0 14px 11px #ffcd6da1}
-.magnify{height:clamp(135px,12vw,198px);position:relative;overflow:hidden;max-width:440px;border:1px solid var(--line);background:#0a1522}
-.magnify img{position:absolute;width:205%;max-width:none;top:50%;left:50%;transform:translate(-46%,-54%);transition:transform .7s ease;filter:brightness(1.12)}
+.magnify{width:100%;max-width:500px;aspect-ratio:7/3;position:relative;overflow:hidden;background:#0a1522;touch-action:pan-y}
+.magnify img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .36s ease}
+.magnify img.active{opacity:1}
+.magnify:after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
 .info{min-height:182px;margin-top:26px;max-width:510px}
 .info p{margin-top:12px}
 .detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px 36px;max-width:510px;margin-top:14px}
@@ -74,7 +76,8 @@ figcaption{font-size:13px;color:#c6c8cc;margin-top:14px;text-align:center}
 .purchase{display:grid;grid-template-columns:minmax(0,560px) minmax(0,620px);gap:min(7vw,110px);
   align-items:center;justify-content:center;
   background:radial-gradient(ellipse 40% 70% at 28% 50%,#354862,transparent),#091425}
-.purchase .phone{height:clamp(380px,38vw,560px);justify-self:center;transform:rotate(-6deg)}
+.purchase .phone{position:relative;width:min(100%,556px);aspect-ratio:1;justify-self:center}
+.purchase .phone img{position:absolute;pointer-events:none;width:133%;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(to right,transparent,#000 24% 76%,transparent),linear-gradient(to bottom,transparent,#000 12% 88%,transparent);mask-composite:intersect}
 .purchase h2{font-size:min(6.3vw,110px);margin-bottom:12px}
 .purchase h3{font:400 clamp(20px,1.65vw,32px) Nunito}
 .purchase p{max-width:540px;margin:26px 0 32px;text-wrap:balance}
@@ -120,7 +123,7 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
  .design .text{display:contents}.design .inside{gap:0}
  .design .eyebrow{order:-2}
  .design h2{order:-1}
- .design .magnify{margin-top:20px;height:125px;width:100%}
+ .design .magnify{margin-top:26px}
  .info{min-height:175px;text-align:center;text-wrap:balance;margin-top:20px}
  .detail-actions{flex-direction:column;margin-top:18px}
  .model-link{min-width:220px}
@@ -129,7 +132,7 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
  .wish::before{background:linear-gradient(#05112450,#040e21ba 30%,#041026b5 78%,#06112263)}
  .purchase{grid-template-columns:100%;gap:22px;text-align:center;
    background:radial-gradient(ellipse 76% 42% at 50% 29%,#354862,transparent),#091425}
- .purchase .phone{height:min(87vw,390px)}
+ .purchase .phone{width:min(87vw,410px);margin-bottom:min(13vw,54px)}
  .purchase .eyebrow{justify-content:center}
  .purchase h2{font-size:clamp(46px,12vw,70px)}
  .purchase p{margin:20px auto 26px}
@@ -142,7 +145,6 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
 @media(max-width:580px){.purchase-actions{grid-template-columns:1fr;max-width:320px;gap:12px}}
 @media(max-width:390px){.info{min-height:202px}.eyebrow{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.magnify img{width:254%;transform:translate(-46%,-54%)}
 @media(max-width:760px){.info{min-height:155px}}
 @media(max-width:360px){.info{min-height:174px}}
 
