@@ -129,19 +129,34 @@ new ResizeObserver(()=>{
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(hero);
 if(still)showStill();
 
-// Keep the second film idle until the greeting scrolls into view.
-const wishFilm=$('.wish-film');
-let wishVisible=false;
-function syncWish(){
-  if(!wishVisible || document.hidden || reduced.matches || navigator.connection?.saveData){
-    wishFilm.pause();
-    return;
+// Let the two looping scenes play only while in view.
+function observeLoop(video, fallback){
+  let inView=false;
+  const connection=navigator.connection;
+  function canPlay(){
+    return inView && !document.hidden && !reduced.matches && !connection?.saveData;
   }
-  wishFilm.play().catch(()=>{}); // The poster remains visible if autoplay is blocked.
+  function restore(){fallback?.classList.remove('playing')}
+  function update(){
+    if(!canPlay()){
+      video.pause();
+      if(reduced.matches || connection?.saveData)restore();
+      return;
+    }
+    video.play().catch(error=>{if(error.name!=='AbortError')restore()});
+  }
+  video.muted=true;
+  video.addEventListener('playing',()=>{
+    if(canPlay() && !video.paused)fallback?.classList.add('playing');
+  });
+  video.addEventListener('error',restore);
+  new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    update();
+  }).observe(video);
+  document.addEventListener('visibilitychange',update);
+  reduced.addEventListener('change',update);
+  connection?.addEventListener('change',update);
 }
-new IntersectionObserver(([entry])=>{
-  wishVisible=entry.isIntersecting;
-  syncWish();
-}).observe(wishFilm);
-document.addEventListener('visibilitychange',syncWish);
-reduced.addEventListener('change',syncWish);
+observeLoop($('.ballet'),$('.concept .art'));
+observeLoop($('.wish-film'));

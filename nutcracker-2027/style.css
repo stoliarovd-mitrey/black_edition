@@ -225,7 +225,10 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
 .concept p{margin:0 auto;font-size:clamp(16px,1.39cqw,26px);line-height:1.62;color:#e0e4ec;font-weight:395;text-wrap:balance;max-width:max(620px,56cqw)}
 .concept p+p{margin-top:.86em}
 .concept .art{width:100%;position:relative;margin:1.3cqw auto;aspect-ratio:100/41}
-.concept .art img{
+.concept .ballet{opacity:0;pointer-events:none}
+.concept .art.playing .ballet{opacity:1}
+.concept .art.playing img{opacity:0}
+.concept .art :is(img,video){
   /* Ось телефона в исходном кадре находится на 63% ширины. */
   position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-63%);
   mask-image:linear-gradient(90deg,transparent 14%,#000 26% 96%,transparent),linear-gradient(transparent,#000 10% 89%,transparent),radial-gradient(ellipse 42% 75% at 63% 50%,#000 72%,transparent);
@@ -238,5 +241,5 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
   .concept h2{font-size:8cqw;margin:3.1cqw auto 0}
   .concept p{font-size:clamp(16px,4.1cqw,21px);max-width:min(88cqw,610px)}
   .concept .art{aspect-ratio:100/76;margin:5cqw auto}
-  .concept .art img{mask-image:linear-gradient(90deg,transparent 14%,#000 20% 96%,transparent),linear-gradient(transparent,#000 10% 89%,transparent)}
+  .concept .art :is(img,video){mask-image:linear-gradient(90deg,transparent 14%,#000 20% 96%,transparent),linear-gradient(transparent,#000 10% 89%,transparent)}
 }
