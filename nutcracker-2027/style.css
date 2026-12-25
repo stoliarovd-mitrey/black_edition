@@ -211,3 +211,32 @@ dialog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 30px}
    background:radial-gradient(ellipse 46% 40% at 20% 78%,#020917ce,#04102185 55%,transparent),
      linear-gradient(#020b1814,#00091810 78%,#020d2259)}
 }
+
+/* В предчувствии чуда */
+.concept{container-type:inline-size;max-width:1920px;margin-inline:auto}
+.concept-inner{
+  display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate;
+  text-align:center;overflow:hidden;padding:5.6cqw 0 5.7cqw;
+  background:radial-gradient(ellipse 52% 48% at 50% 48%,#193553 0,#0c1b30 53%,transparent 89%),var(--deep)
+}
+.concept .copy{position:relative;z-index:1}
+.concept .kicker{color:var(--gold);letter-spacing:.215em;font-size:clamp(11px,1.02cqw,19px);font-weight:675;line-height:normal}
+.concept h2{font-size:4.48cqw;line-height:1.06;letter-spacing:-.038em;font-weight:485;margin:1.17cqw 0 0}
+.concept p{margin:0 auto;font-size:clamp(16px,1.39cqw,26px);line-height:1.62;color:#e0e4ec;font-weight:395;text-wrap:balance;max-width:max(620px,56cqw)}
+.concept p+p{margin-top:.86em}
+.concept .art{width:100%;position:relative;margin:1.3cqw auto;aspect-ratio:100/41}
+.concept .art img{
+  /* Ось телефона в исходном кадре находится на 63% ширины. */
+  position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-63%);
+  mask-image:linear-gradient(90deg,transparent 14%,#000 26% 96%,transparent),linear-gradient(transparent,#000 10% 89%,transparent),radial-gradient(ellipse 42% 75% at 63% 50%,#000 72%,transparent);
+  mask-composite:intersect
+}
+@media(max-width:820px){
+  .concept-inner{padding:10cqw 0 11cqw}
+  .concept .copy{max-width:92%}
+  .concept .kicker{font-size:clamp(10px,2.4cqw,14px);letter-spacing:.145em}
+  .concept h2{font-size:8cqw;margin:3.1cqw auto 0}
+  .concept p{font-size:clamp(16px,4.1cqw,21px);max-width:min(88cqw,610px)}
+  .concept .art{aspect-ratio:100/76;margin:5cqw auto}
+  .concept .art img{mask-image:linear-gradient(90deg,transparent 14%,#000 20% 96%,transparent),linear-gradient(transparent,#000 10% 89%,transparent)}
+}
