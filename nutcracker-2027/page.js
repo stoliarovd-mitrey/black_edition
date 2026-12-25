@@ -90,7 +90,7 @@ function showStill(){
   film.parentElement.classList.remove('ready');
   hero.classList.add('still');
   replay.hidden=false;
-  const label=film.ended?'Повторить видео':'Воспроизвести видео';
+  const label=film.ended ? (replay.dataset.replay || 'Повторить видео') : (replay.dataset.play || 'Воспроизвести видео');
   replay.title=label;
   replay.setAttribute('aria-label',label);
   if(!reduced.matches)populateSnow();

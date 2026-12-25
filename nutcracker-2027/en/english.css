@@ -1,0 +1,20 @@
+/* Fit the longer English title beside the phone in the final frame. */
+.intro h1{font-size:clamp(32px,10.6vw,82px)}
+@media(min-aspect-ratio:6/5){
+  .intro h1{font-size:min(4.05vw,86px)}
+  .intro{--tag-size:min(2vw,38px)}
+}
+.purchase h2{font-size:min(5.2vw,86px)}
+.history .text p+p, #sources p+p{margin-top:.9em}
+.text p, dialog p{text-wrap:pretty}
+@media(max-width:760px){
+  .purchase h2{font-size:min(11vw,66px)}
+  .design h2{text-align:center;font-size:clamp(32px,9.4vw,48px)}
+  .wish h2{font-size:min(10.4vw,56px)}
+  .info h3{font-size:clamp(27px,7.6vw,32px)}
+}
+@media(max-width:385px){
+  .eyebrow{letter-spacing:.095em}
+  .history h2{font-size:36px}
+  dialog h2{font-size:31px}
+}
