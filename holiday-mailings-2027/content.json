@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "campaigns": {
+    "new-year": {"text": "", "link": "", "image": "", "filename": ""},
+    "holiday-hours": {"text": "", "link": "", "image": "", "filename": ""},
+    "christmas": {"text": "", "link": "", "image": "", "filename": ""}
+  }
+}
