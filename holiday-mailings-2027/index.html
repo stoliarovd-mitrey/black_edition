@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0c172c">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Праздничные рассылки Caviar</title>
   <link rel="icon" href="../nutcracker-2027/assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -25,8 +27,14 @@
     </section>
     <div id="loading" class="notice" role="status">Загрузка материалов…</div>
     <section id="editor-tools" class="editor-tools" hidden>
-      <div class="editor-heading"><div><h2>Управление материалами</h2><p>Заполните карточки. Черновик сохраняется в этом браузере. Чтобы изменения увидели менеджеры, опубликуйте файл в GitHub.</p></div><span id="draft-status" class="status" aria-live="polite">Черновик</span></div>
-      <div class="toolbar"><button class="button primary" id="export">Скачать content.json</button><a class="button secondary" href="https://github.com/stoliarovd-mitrey/black_edition/upload/main/holiday-mailings-2027" target="_blank" rel="noopener">Загрузить в GitHub ↗</a><button class="button secondary" id="copy-json">Скопировать JSON</button><a class="button secondary" href="https://github.com/stoliarovd-mitrey/black_edition/edit/main/holiday-mailings-2027/content.json" target="_blank" rel="noopener">Редактировать файл в GitHub ↗</a></div>
+      <div class="editor-heading"><div><h2>Управление материалами</h2><p>Заполните карточки, затем опубликуйте изменения. Черновик сохраняется только в этом браузере.</p></div><span id="draft-status" class="status" aria-live="polite">Черновик</span></div>
+      <div class="publish-panel">
+        <div class="publish-heading"><h3>Публикация на GitHub</h3><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен ↗</a></div>
+        <div class="publish-row"><label class="token-label" for="github-token"><span class="field-label">Personal access token</span><input id="github-token" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Введите токен GitHub"></label><button class="button primary" id="publish" type="button" disabled>Опубликовать изменения</button></div>
+        <p class="publish-help">Токен передаётся только в GitHub API, не записывается в черновик и очищается при публикации.</p>
+        <p id="publish-status" class="publish-status" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="toolbar"><button class="button secondary" id="export">Скачать content.json</button><a class="button secondary" href="https://github.com/stoliarovd-mitrey/black_edition/upload/main/holiday-mailings-2027" target="_blank" rel="noopener">Загрузить в GitHub ↗</a><button class="button secondary" id="copy-json">Скопировать JSON</button><a class="button secondary" href="https://github.com/stoliarovd-mitrey/black_edition/edit/main/holiday-mailings-2027/content.json" target="_blank" rel="noopener">Редактировать файл в GitHub ↗</a></div>
       <div class="toolbar small-tools"><label class="file-button">Импортировать content.json <input id="import" type="file" accept=".json,application/json"></label><button class="text-button" id="reset">Вернуть опубликованную версию</button></div>
     </section>
     <section class="cards" id="cards" aria-label="Рассылки"></section>
