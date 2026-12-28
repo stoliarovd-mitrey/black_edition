@@ -1,8 +1,23 @@
 {
   "version": 1,
   "campaigns": {
-    "new-year": {"text": "", "link": "", "image": "", "filename": ""},
-    "holiday-hours": {"text": "", "link": "", "image": "", "filename": ""},
-    "christmas": {"text": "", "link": "", "image": "", "filename": ""}
+    "new-year": {
+      "text": "С Новым годом!\n\nЖелаем Вам благополучия, успеха в задуманном и больше времени для того, что Вы по-настоящему любите.\n\nБлагодарим Вас за доверие к Caviar.",
+      "link": "",
+      "image": "",
+      "filename": ""
+    },
+    "holiday-hours": {
+      "text": "",
+      "link": "",
+      "image": "",
+      "filename": ""
+    },
+    "christmas": {
+      "text": "",
+      "link": "",
+      "image": "",
+      "filename": ""
+    }
   }
 }
